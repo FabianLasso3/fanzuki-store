@@ -1,0 +1,275 @@
+(function () {
+  "use strict";
+
+  /* ---------- Íconos por categoría ---------- */
+  const ICONS = {
+    figuras: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3"/><path d="M8 21v-3l-2-5 6-3 6 3-2 5v3"/><path d="M5 21h14"/></svg>',
+    manga: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>',
+    llaveros: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M11.5 11.5 20 20"/><path d="m17 17 2-2"/><path d="m15 19 2-2"/></svg>',
+    posters: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="m4 16 5-5 4 4 3-3 4 4"/><circle cx="15" cy="8" r="1.5"/></svg>',
+    accesorios: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>',
+    peluches: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="9.5" cy="12" r=".6"/><circle cx="14.5" cy="12" r=".6"/><path d="M10.5 15.5a2 2 0 0 0 3 0"/></svg>',
+    hogar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v9a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2"/><path d="M8 2v3"/><path d="M12 2v3"/></svg>',
+    ropa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg>',
+    cart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 2H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>'
+  };
+  const TAGS = {
+    new: '<span class="tag tag-new">NUEVO</span>',
+    hot: '<span class="tag tag-hot">POPULAR</span>',
+    combo: '<span class="tag tag-combo">COMBO</span>',
+    soon: '<span class="tag tag-soon">LLEGA PRONTO</span>'
+  };
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const money = n => "$" + Math.round(n).toLocaleString("es-CO");
+  const cat = id => CATEGORIES.find(c => c.id === id) || { name: "", jp: "" };
+  const byId = id => PRODUCTS.find(p => p.id === id);
+  const stockOf = p => (p && Number.isFinite(p.stock)) ? p.stock : 1;
+  const media = p => p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : (ICONS[p.cat] || ICONS.accesorios);
+
+  /* ---------- Carrito guardado en el navegador ---------- */
+  const STORAGE_KEY = "fanzuki_cart_v1";
+  let cart = {};
+  try { cart = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { cart = {}; }
+  const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (e) {} };
+  // No dejar en el carrito más unidades de las que hay
+  Object.keys(cart).forEach(id => { const p = byId(Number(id)); const max = stockOf(p); if (!p || max <= 0) delete cart[id]; else if (cart[id] > max) cart[id] = max; });
+
+  /* ---------- Tarjeta de producto ---------- */
+  function card(p, rankPos) {
+    const rank = rankPos ? `<span class="rank-num r${rankPos}"><span>${rankPos}</span></span>` : "";
+    return `
+      <article class="pcard">
+        ${rank}
+        <div class="p-media">${media(p)}</div>
+        <div class="p-tags">${TAGS[p.tag] || ""}</div>
+        <span class="p-cat">${cat(p.cat).name}</span>
+        <h3 class="p-name">${p.name}</h3>
+        <div class="p-price">${money(p.price)}</div>
+        ${stockOf(p) <= 0 ? `<p class="p-stock">Agotado</p>` : stockOf(p) === 1 ? `<p class="p-stock last">Última unidad</p>` : `<p class="p-stock">Quedan ${stockOf(p)} unidades</p>`}
+        <button class="add-btn" data-id="${p.id}" ${stockOf(p) <= 0 ? "disabled" : ""} aria-label="Agregar ${p.name} al carrito">${ICONS.cart}${stockOf(p) <= 0 ? "Agotado" : "Agregar al carrito"}</button>
+      </article>`;
+  }
+
+  /* ---------- Menú de categorías ---------- */
+  const used = CATEGORIES.filter(c => PRODUCTS.some(p => p.cat === c.id));
+  $("#catNav").innerHTML = `<a href="#productos" data-cat="all" class="active"><span class="jp">すべて</span><span class="es">Todo</span></a>` +
+    used.map(c => `<a href="#productos" data-cat="${c.id}"><span class="jp">${c.jp}</span><span class="es">${c.name}</span></a>`).join("");
+  $("#catNav").addEventListener("click", e => {
+    const a = e.target.closest("a[data-cat]");
+    if (a) setFilter(a.dataset.cat);
+  });
+
+  /* ---------- Categorías (cuadrícula) ---------- */
+  $("#catGrid").innerHTML = used.map(c => `
+    <button class="cat-tile" data-cat="${c.id}">
+      <span class="ct-icon">${ICONS[c.id]}</span>
+      <span class="ct-text"><span class="jp">${c.jp}</span><span class="es">${c.name}</span></span>
+    </button>`).join("");
+  $("#catGrid").addEventListener("click", e => {
+    const b = e.target.closest(".cat-tile");
+    if (!b) return;
+    setFilter(b.dataset.cat);
+    $("#productos").scrollIntoView({ behavior: "smooth" });
+  });
+
+  /* ---------- Ranking ---------- */
+  const ranked = PRODUCTS.filter(p => p.rank > 0).sort((a, b) => a.rank - b.rank).slice(0, 5);
+  $("#rankRow").innerHTML = ranked.map((p, i) => card(p, i + 1)).join("");
+  if (!ranked.length) $("#ranking").hidden = true;
+
+  /* ---------- Filtros, orden y búsqueda ---------- */
+  const state = { cat: "all", sort: "default", q: "" };
+  $("#tabs").innerHTML = `<button class="tab" data-cat="all" aria-pressed="true">Todo</button>` +
+    used.map(c => `<button class="tab" data-cat="${c.id}" aria-pressed="false">${c.name}</button>`).join("");
+  $("#tabs").addEventListener("click", e => {
+    const t = e.target.closest(".tab");
+    if (t) setFilter(t.dataset.cat);
+  });
+  $("#sortSelect").addEventListener("change", e => { state.sort = e.target.value; renderProducts(); });
+
+  const normalize = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  $("#searchForm").addEventListener("submit", e => {
+    e.preventDefault();
+    state.q = $("#searchInput").value.trim();
+    state.cat = "all";
+    syncFilterUI();
+    renderProducts();
+    $("#productos").scrollIntoView({ behavior: "smooth" });
+  });
+  $("#searchInput").addEventListener("input", e => {
+    if (!e.target.value.trim() && state.q) { state.q = ""; renderProducts(); }
+  });
+
+  function setFilter(c) {
+    state.cat = c; state.q = ""; $("#searchInput").value = "";
+    syncFilterUI(); renderProducts();
+  }
+  function syncFilterUI() {
+    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", String(t.dataset.cat === state.cat)));
+    document.querySelectorAll("#catNav a").forEach(a => a.classList.toggle("active", a.dataset.cat === state.cat));
+  }
+
+  function renderProducts() {
+    let list = PRODUCTS.slice();
+    if (state.cat !== "all") list = list.filter(p => p.cat === state.cat);
+    if (state.q) {
+      const q = normalize(state.q);
+      list = list.filter(p => normalize(p.name + " " + cat(p.cat).name).includes(q));
+    }
+    if (state.sort === "low") list.sort((a, b) => a.price - b.price);
+    if (state.sort === "high") list.sort((a, b) => b.price - a.price);
+    if (state.sort === "new") list.sort((a, b) => (b.tag === "new") - (a.tag === "new"));
+    $("#productGrid").innerHTML = list.map(p => card(p)).join("");
+    $("#noResults").hidden = list.length > 0;
+    const label = state.q ? `Resultados para "${state.q}"` : (state.cat === "all" ? "Todos los productos" : cat(state.cat).name);
+    $("#resultInfo").textContent = `${label} · ${list.length} ${list.length === 1 ? "producto" : "productos"}`;
+  }
+
+  /* ---------- Agregar al carrito ---------- */
+  document.addEventListener("click", e => {
+    const btn = e.target.closest(".add-btn");
+    if (!btn) return;
+    const id = Number(btn.dataset.id), max = stockOf(byId(id));
+    if ((cart[id] || 0) >= max) {
+      toast(max === 1 ? "Ya tienes en el carrito la única unidad disponible" : `Solo hay ${max} unidades disponibles`);
+      return;
+    }
+    cart[id] = (cart[id] || 0) + 1;
+    save(); renderCart();
+    btn.classList.add("added");
+    btn.innerHTML = ICONS.check + "Agregado";
+    setTimeout(() => { btn.classList.remove("added"); btn.innerHTML = ICONS.cart + "Agregar al carrito"; }, 1200);
+    toast(`${byId(id).name} agregado al carrito`);
+    const c = $("#cartCount"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
+  });
+
+  /* ---------- Panel del carrito ---------- */
+  const drawer = $("#drawer"), overlay = $("#overlay");
+  function openCart() { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); overlay.hidden = false; document.body.style.overflow = "hidden"; $("#cartClose").focus(); }
+  function closeCart() { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); overlay.hidden = true; document.body.style.overflow = ""; $("#cartOpen").focus(); }
+  $("#cartOpen").addEventListener("click", openCart);
+  $("#cartClose").addEventListener("click", closeCart);
+  overlay.addEventListener("click", closeCart);
+  drawer.addEventListener("keydown", e => { if (e.key === "Escape") closeCart(); });
+
+  const items = () => Object.entries(cart).map(([id, qty]) => ({ p: byId(Number(id)), qty })).filter(x => x.p && x.qty > 0);
+  const total = () => items().reduce((s, x) => s + x.p.price * x.qty, 0);
+
+  function renderCart() {
+    const list = items();
+    $("#cartCount").textContent = list.reduce((s, x) => s + x.qty, 0);
+    $("#cartEmpty").hidden = list.length > 0;
+    $("#checkout").hidden = list.length === 0;
+    $("#cartTotal").textContent = money(total());
+    $("#soonNote").hidden = !list.some(x => x.p.tag === "soon");
+    $("#cartList").innerHTML = list.map(({ p, qty }) => `
+      <li class="cart-item">
+        <span class="ci-thumb">${media(p)}</span>
+        <div><p class="ci-name">${p.name}</p><p class="ci-price">${money(p.price)}</p>${qty >= stockOf(p) ? `<p class="ci-max">${stockOf(p) === 1 ? "Única unidad disponible" : "Máximo disponible"}</p>` : ""}</div>
+        <div class="qty">
+          <button data-act="minus" data-id="${p.id}" aria-label="Quitar uno">−</button>
+          <span>${qty}</span>
+          <button data-act="plus" data-id="${p.id}" aria-label="Agregar uno" ${qty >= stockOf(p) ? "disabled" : ""}>+</button>
+        </div>
+      </li>`).join("");
+  }
+  $("#cartList").addEventListener("click", e => {
+    const b = e.target.closest("button[data-act]");
+    if (!b) return;
+    const id = Number(b.dataset.id);
+    cart[id] = Math.min(stockOf(byId(id)), (cart[id] || 0) + (b.dataset.act === "plus" ? 1 : -1));
+    if (cart[id] <= 0) delete cart[id];
+    save(); renderCart();
+  });
+
+  /* ---------- Pedido por WhatsApp ---------- */
+  const waLink = text => `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+  const REQ = { nombre: "nombre", cedula: "cédula", celular: "celular", departamento: "departamento", ciudad: "ciudad", direccion: "dirección", barrio: "barrio" };
+  $("#checkout").addEventListener("input", e => { if (e.target.name) e.target.removeAttribute("aria-invalid"); });
+  $("#checkout").addEventListener("change", e => { if (e.target.name) e.target.removeAttribute("aria-invalid"); });
+  $("#checkout").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target, d = Object.fromEntries(new FormData(f));
+    Object.keys(d).forEach(k => { if (typeof d[k] === "string") d[k] = d[k].trim(); });
+    const bad = [];
+    Object.keys(REQ).forEach(k => { if (!d[k]) bad.push(k); });
+    const cel = (d.celular || "").replace(/\D/g, "").replace(/^57(?=3\d{9}$)/, "");
+    if (d.celular && !/^3\d{9}$/.test(cel)) bad.push("celular");
+    const ced = (d.cedula || "").replace(/\D/g, "");
+    if (d.cedula && !/^\d{6,10}$/.test(ced)) bad.push("cedula");
+    f.querySelectorAll("[aria-invalid]").forEach(x => x.removeAttribute("aria-invalid"));
+    if (bad.length) {
+      const uniq = [...new Set(bad)];
+      uniq.forEach(k => f.querySelector(`[name="${k}"]`).setAttribute("aria-invalid", "true"));
+      const empty = uniq.filter(k => !d[k]).map(k => REQ[k]);
+      const msgs = [];
+      if (empty.length) msgs.push("Falta: " + empty.join(", ") + ".");
+      if (d.celular && uniq.includes("celular")) msgs.push("El celular debe tener 10 dígitos y empezar por 3.");
+      if (d.cedula && uniq.includes("cedula")) msgs.push("La cédula debe tener entre 6 y 10 números.");
+      $("#formError").textContent = msgs.join(" ");
+      f.querySelector(`[name="${uniq[0]}"]`).focus();
+      return;
+    }
+    $("#formError").textContent = "";
+    const lines = items().map(({ p, qty }) => `• ${qty} x ${p.name} = ${money(p.price * qty)}${p.tag === "soon" ? " (llega pronto: quiero apartarlo)" : ""}`);
+    const msg =
+      `Hola ${STORE_CONFIG.name}, quiero hacer este pedido:\n\n` + lines.join("\n") +
+      `\n\nSubtotal: ${money(total())}\nEnvío: por confirmar\n\n` +
+      `*Datos de envío*\nNombre: ${d.nombre}\nCédula: ${ced}\nCelular: ${cel}\nDepartamento: ${d.departamento}\nCiudad: ${d.ciudad}\nDirección: ${d.direccion}\nBarrio: ${d.barrio}` +
+      (d.indicaciones ? `\nIndicaciones: ${d.indicaciones}` : "") +
+      `\n\nPago: ${d.pago || "Contraentrega"}` + (d.notas ? `\nNotas: ${d.notas}` : "");
+    window.open(waLink(msg), "_blank", "noopener");
+  });
+  document.querySelectorAll(".js-wa-general").forEach(a => {
+    a.href = waLink(`Hola ${STORE_CONFIG.name}, quiero información sobre sus productos.`);
+    a.target = "_blank"; a.rel = "noopener";
+  });
+
+  /* ---------- Varios ---------- */
+  let toastTimer;
+  function toast(text) {
+    const t = $("#toast"); t.textContent = text; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+  }
+  $("#igLink").href = STORE_CONFIG.instagram;
+  $("#ttLink").href = STORE_CONFIG.tiktok;
+  $("#year").textContent = new Date().getFullYear();
+
+  renderProducts();
+  renderCart();
+
+  /* ---------- Datos para Google (productos) ---------- */
+  try {
+    const base = "https://fanzuki.store/";
+    const avail = p => stockOf(p) <= 0 ? "https://schema.org/OutOfStock" : p.tag === "soon" ? "https://schema.org/PreOrder" : "https://schema.org/InStock";
+    const ld = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Productos de Fanzuki Store",
+      "itemListElement": PRODUCTS.map((p, i) => ({
+        "@type": "ListItem",
+        "position": i + 1,
+        "item": {
+          "@type": "Product",
+          "name": p.name,
+          "image": p.img ? base + p.img : undefined,
+          "category": cat(p.cat).name,
+          "offers": {
+            "@type": "Offer",
+            "price": String(p.price),
+            "priceCurrency": "COP",
+            "availability": avail(p),
+            "url": base + "#productos",
+            "seller": { "@id": base + "#store" }
+          }
+        }
+      }))
+    };
+    const s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.textContent = JSON.stringify(ld);
+    document.head.appendChild(s);
+  } catch (e) {}
+})();

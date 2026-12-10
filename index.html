@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fanzuki Store | Figuras de anime en Colombia</title>
+<meta name="description" content="Fanzuki Store: tienda de figuras de anime, peluches y llaveros de Dragon Ball, One Piece, Naruto, Jujutsu Kaisen y más. Desde Pasto con envíos a toda Colombia y pago contraentrega.">
+<link rel="canonical" href="https://fanzuki.store/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#D7001E">
+<meta name="geo.region" content="CO-NAR">
+<meta name="geo.placename" content="Pasto">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fanzuki Store">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://fanzuki.store/">
+<meta property="og:title" content="Fanzuki Store | Figuras de anime en Colombia">
+<meta property="og:description" content="Figuras de anime, peluches y llaveros. Envíos a toda Colombia y pago contraentrega.">
+<meta property="og:image" content="https://fanzuki.store/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fanzuki Store, figuras de anime en Colombia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fanzuki Store | Figuras de anime en Colombia">
+<meta name="twitter:description" content="Figuras de anime, peluches y llaveros. Envíos a toda Colombia y pago contraentrega.">
+<meta name="twitter:image" content="https://fanzuki.store/assets/og-image.jpg">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://fanzuki.store/#website",
+      "url": "https://fanzuki.store/",
+      "name": "Fanzuki Store",
+      "alternateName": ["Fanzuki", "ファンズキ"],
+      "inLanguage": "es-CO"
+    },
+    {
+      "@type": "Store",
+      "@id": "https://fanzuki.store/#store",
+      "name": "Fanzuki Store",
+      "url": "https://fanzuki.store/",
+      "logo": "https://fanzuki.store/assets/logo-512.png",
+      "image": "https://fanzuki.store/assets/og-image.jpg",
+      "description": "Tienda de figuras de anime, peluches y llaveros con envíos a toda Colombia y pago contraentrega.",
+      "telephone": "+57 315 458 9693",
+      "priceRange": "$10.000 - $80.000",
+      "currenciesAccepted": "COP",
+      "paymentAccepted": "Contraentrega, Nequi, Bancolombia",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pasto",
+        "addressRegion": "Nariño",
+        "addressCountry": "CO"
+      },
+      "areaServed": { "@type": "Country", "name": "Colombia" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="notice">
+  <div class="container notice-inner">
+    <span><b>全国配送</b> Envíos a toda Colombia</span>
+    <span class="sep" aria-hidden="true"></span>
+    <span><b>代金引換</b> Pago contraentrega</span>
+    <span class="sep hide-sm" aria-hidden="true"></span>
+    <span class="hide-sm"><b>2〜5日</b> Entrega en 2 a 5 días hábiles</span>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="#inicio" class="logo" aria-label="Fanzuki Store, inicio">
+      <span class="seal" aria-hidden="true"><span>ファン</span><span>ズキ</span></span>
+      <span class="wordmark"><span class="wm-name">FANZUKI</span><span class="wm-sub"><i></i>STORE</span></span>
+    </a>
+    <form class="search" id="searchForm" role="search">
+      <label for="searchInput" class="sr-only">Buscar productos</label>
+      <input type="search" id="searchInput" placeholder="Buscar figuras, peluches, llaveros...">
+      <button type="submit" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </form>
+    <div class="header-actions">
+      <a href="#" class="hdr-link js-wa-general" aria-label="Escribir por WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <button class="hdr-link cart-btn" id="cartOpen" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 2H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+        <span>Carrito</span>
+        <b class="cart-count" id="cartCount">0</b>
+      </button>
+    </div>
+  </div>
+  <nav class="catnav" aria-label="Categorías">
+    <div class="container catnav-inner" id="catNav"></div>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="banners container">
+    <a href="#productos" class="banner-main">
+      <span class="bm-jp" aria-hidden="true">新着入荷</span>
+      <span class="bm-label">NEW ARRIVALS</span>
+      <h1 class="bm-title">Figuras de anime<br>en Colombia</h1>
+      <span class="bm-text">Dragon Ball, One Piece, Naruto, Jujutsu Kaisen y más. Peluches y llaveros. Pagas cuando te llega.</span>
+      <span class="bm-btn">Ver productos
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+      <span class="bm-circle" aria-hidden="true"></span>
+    </a>
+    <div class="banner-side">
+      <a href="#ranking" class="banner-sm sm-dark">
+        <span class="sm-jp" aria-hidden="true">おすすめ</span>
+        <strong>Destacados</strong>
+        <span class="sm-link">Ver destacados</span>
+      </a>
+      <a href="#guia" class="banner-sm sm-light">
+        <span class="sm-jp" aria-hidden="true">代金引換</span>
+        <strong>Paga al recibir</strong>
+        <span class="sm-link">Cómo comprar</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="perks container" aria-label="Beneficios">
+    <div class="perk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      <div><strong>Envío nacional</strong><span>A toda Colombia</span></div>
+    </div>
+    <div class="perk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg>
+      <div><strong>Contraentrega</strong><span>Pagas al recibir</span></div>
+    </div>
+    <div class="perk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div><strong>2 a 5 días</strong><span>Días hábiles</span></div>
+    </div>
+    <div class="perk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg>
+      <div><strong>Atención directa</strong><span>Por WhatsApp</span></div>
+    </div>
+  </section>
+
+  <section class="section container" id="ranking">
+    <div class="sec-head">
+      <h2><span class="jp">おすすめ</span><span class="en">DESTACADOS</span></h2>
+      <p>Nuestras figuras recomendadas</p>
+    </div>
+    <div class="rank-row" id="rankRow"></div>
+  </section>
+
+  <section class="section container" id="productos">
+    <div class="sec-head">
+      <h2><span class="jp">商品一覧</span><span class="en">PRODUCTOS</span></h2>
+      <p id="resultInfo">Todos los productos</p>
+    </div>
+    <div class="toolbar">
+      <div class="tabs" id="tabs" role="group" aria-label="Filtrar por categoría"></div>
+      <label class="sort">
+        <span>Ordenar</span>
+        <select id="sortSelect">
+          <option value="default">Recomendados</option>
+          <option value="new">Novedades</option>
+          <option value="low">Precio: menor a mayor</option>
+          <option value="high">Precio: mayor a menor</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid" id="productGrid"></div>
+    <p class="no-results" id="noResults" hidden>No encontramos productos con esa búsqueda. Escríbenos por WhatsApp y te ayudamos a conseguirlo.</p>
+  </section>
+
+  <section class="section container" id="categorias">
+    <div class="sec-head">
+      <h2><span class="jp">カテゴリー</span><span class="en">CATEGORÍAS</span></h2>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+
+  <section class="section container" id="guia">
+    <div class="sec-head">
+      <h2><span class="jp">ご利用ガイド</span><span class="en">CÓMO COMPRAR</span></h2>
+    </div>
+    <ol class="guide">
+      <li>
+        <span class="g-step">STEP 01</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 2H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+        <h3>Elige tus productos</h3>
+        <p>Agrégalos al carrito. Puedes combinar figuras, peluches, llaveros y lo que quieras.</p>
+      </li>
+      <li>
+        <span class="g-step">STEP 02</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg>
+        <h3>Envía el pedido por WhatsApp</h3>
+        <p>Llenas tus datos de envío y el pedido nos llega listo. Te confirmamos el valor del envío.</p>
+      </li>
+      <li>
+        <span class="g-step">STEP 03</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+        <h3>Recibe y paga en casa</h3>
+        <p>Te llega en 2 a 5 días hábiles y pagas al recibir, en efectivo.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section container narrow about" id="nosotros" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle" class="about-title">Sobre Fanzuki Store</h2>
+    <p>Fanzuki Store es una tienda de figuras de anime en Colombia, con sede en Pasto, Nariño. Tenemos figuras de Dragon Ball, One Piece, Naruto, Jujutsu Kaisen y Demon Slayer, además de peluches y llaveros de anime.</p>
+    <p>Hacemos envíos a toda Colombia con pago contraentrega o por transferencia (Nequi y Bancolombia). Los pedidos se hacen por WhatsApp y te atendemos directamente.</p>
+  </section>
+
+  <section class="section container narrow" id="preguntas">
+    <div class="sec-head">
+      <h2><span class="jp">よくある質問</span><span class="en">PREGUNTAS FRECUENTES</span></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary><b>Q</b>¿Qué significa "Llega pronto"?</summary>
+        <p><b>A</b>Son productos que ya compramos y vienen en camino. Puedes apartarlos con un abono por WhatsApp y te avisamos apenas lleguen.</p>
+      </details>
+      <details>
+        <summary><b>Q</b>¿Hacen envíos a toda Colombia?</summary>
+        <p><b>A</b>Sí. Enviamos a las principales ciudades y a la mayoría de municipios del país con transportadoras nacionales.</p>
+      </details>
+      <details>
+        <summary><b>Q</b>¿Cuánto tarda en llegar mi pedido?</summary>
+        <p><b>A</b>En ciudades principales suele llegar en 1 a 3 días hábiles. En ciudades intermedias y zonas más alejadas puede tardar hasta 5 días hábiles.</p>
+      </details>
+      <details>
+        <summary><b>Q</b>¿Cómo pago?</summary>
+        <p><b>A</b>Pagas contraentrega, en efectivo, cuando recibes el paquete. Si prefieres pagar por adelantado, te damos los datos por WhatsApp.</p>
+      </details>
+      <details>
+        <summary><b>Q</b>¿Cuánto cuesta el envío?</summary>
+        <p><b>A</b>Depende de tu ciudad. Te confirmamos el valor exacto por WhatsApp antes de despachar tu pedido.</p>
+      </details>
+      <details>
+        <summary><b>Q</b>¿Y si mi producto llega con un problema?</summary>
+        <p><b>A</b>Escríbenos por WhatsApp con una foto del producto y lo solucionamos contigo.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="f-brand">
+      <span class="seal seal-sm" aria-hidden="true"><span>ファン</span><span>ズキ</span></span>
+      <div>
+        <strong>FANZUKI STORE</strong>
+        <p>アニメ・マンガ・グッズ<br>Figuras y merch de anime para todo Colombia.</p>
+      </div>
+    </div>
+    <div class="f-col">
+      <h3>Tienda</h3>
+      <a href="#ranking">Destacados</a>
+      <a href="#productos">Productos</a>
+      <a href="#categorias">Categorías</a>
+    </div>
+    <div class="f-col">
+      <h3>Ayuda</h3>
+      <a href="#guia">Cómo comprar</a>
+      <a href="#preguntas">Preguntas frecuentes</a>
+      <a href="#" class="js-wa-general">WhatsApp</a>
+    </div>
+    <div class="f-col">
+      <h3>Síguenos</h3>
+      <a href="#" id="igLink">Instagram</a>
+      <a href="#" id="ttLink">TikTok</a>
+    </div>
+  </div>
+  <p class="copy">© <span id="year"></span> Fanzuki Store. Imágenes de productos referenciales.</p>
+</footer>
+
+<a href="#" class="wa-float js-wa-general" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>
+</a>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Carrito de compras" aria-hidden="true">
+  <div class="drawer-head">
+    <h2><span class="jp">カート</span>Tu carrito</h2>
+    <button class="icon-btn" id="cartClose" aria-label="Cerrar carrito">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <ul class="cart-list" id="cartList"></ul>
+    <p class="cart-empty" id="cartEmpty">Tu carrito está vacío.</p>
+    <form class="checkout" id="checkout" novalidate>
+      <div class="totals">
+        <div><span>Subtotal</span><strong id="cartTotal">$0</strong></div>
+        <div class="muted"><span>Envío</span><span>Se confirma por WhatsApp</span></div>
+      </div>
+      <p class="soon-note" id="soonNote" hidden>Tu pedido incluye productos que <b>llegan pronto</b>. Te escribimos para apartarlos con un abono y te avisamos apenas lleguen.</p>
+      <h3>Datos de envío</h3>
+      <p class="req-note">Los campos con <b>*</b> son obligatorios. La transportadora los necesita para hacer la guía.</p>
+      <label>Nombre completo *<input type="text" name="nombre" required autocomplete="name"></label>
+      <div class="row2">
+        <label>Cédula *<input type="text" name="cedula" required inputmode="numeric" autocomplete="off" placeholder="Solo números"></label>
+        <label>Celular *<input type="tel" name="celular" required autocomplete="tel" inputmode="tel" placeholder="3001234567"></label>
+      </div>
+      <div class="row2">
+        <label>Departamento *<select name="departamento" required><option value="">Elige uno</option><option>Amazonas</option><option>Antioquia</option><option>Arauca</option><option>Atlántico</option><option>Bogotá D.C.</option><option>Bolívar</option><option>Boyacá</option><option>Caldas</option><option>Caquetá</option><option>Casanare</option><option>Cauca</option><option>Cesar</option><option>Chocó</option><option>Córdoba</option><option>Cundinamarca</option><option>Guainía</option><option>Guaviare</option><option>Huila</option><option>La Guajira</option><option>Magdalena</option><option>Meta</option><option>Nariño</option><option>Norte de Santander</option><option>Putumayo</option><option>Quindío</option><option>Risaralda</option><option>San Andrés y Providencia</option><option>Santander</option><option>Sucre</option><option>Tolima</option><option>Valle del Cauca</option><option>Vaupés</option><option>Vichada</option></select></label>
+        <label>Ciudad / municipio *<input type="text" name="ciudad" required autocomplete="address-level2"></label>
+      </div>
+      <label>Dirección *<input type="text" name="direccion" required autocomplete="street-address" placeholder="Ej: Calle 18 # 25-40, apto 302"></label>
+      <label>Barrio *<input type="text" name="barrio" required></label>
+      <label>Indicaciones para la entrega (opcional)<input type="text" name="indicaciones" placeholder="Ej: casa esquinera, portón negro"></label>
+      <fieldset class="pay">
+        <legend>Forma de pago *</legend>
+        <label class="radio"><input type="radio" name="pago" value="Contraentrega (pago al recibir)" checked> Contraentrega: pagas al recibir</label>
+        <label class="radio"><input type="radio" name="pago" value="Transferencia (Nequi / Bancolombia)"> Transferencia: Nequi o Bancolombia</label>
+      </fieldset>
+      <label>Notas (opcional)<textarea name="notas" rows="2" placeholder="Ej: es para regalo, horario para recibir"></textarea></label>
+      <p class="form-error" id="formError" role="alert"></p>
+      <button type="submit" class="btn-red">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg>
+        Enviar pedido por WhatsApp
+      </button>
+      <p class="pay-note">Te confirmamos el valor del envío por WhatsApp antes de despachar.</p>
+    </form>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
