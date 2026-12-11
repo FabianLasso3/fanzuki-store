@@ -1,4 +1,4 @@
-(function () {
+function fzStart() {
   "use strict";
 
   /* ---------- Íconos por categoría ---------- */
@@ -293,4 +293,85 @@
     s.textContent = JSON.stringify(ld);
     document.head.appendChild(s);
   } catch (e) {}
+}
+
+  /* ---------- Catálogo desde Google Sheets ----------
+     Si STORE_CONFIG.sheetCsv tiene el enlace CSV publicado, los productos
+     se leen de la hoja. Si falla o tarda, se usan los de products.js. */
+(function () {
+  "use strict";
+  const url = (typeof STORE_CONFIG !== "undefined" && STORE_CONFIG.sheetCsv) || "";
+  let started = false;
+  const go = () => { if (started) return; started = true; fzStart(); };
+  if (!url) return go();
+
+  function parseCSV(text) {
+    const rows = []; let row = [], f = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; }
+        else f += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+      else if (c !== "\r") f += c;
+    }
+    if (f !== "" || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  const norm = s => String(s || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const num = s => { const n = parseInt(String(s || "").replace(/[^0-9]/g, ""), 10); return Number.isFinite(n) ? n : 0; };
+  const TAGMAP = { nuevo: "new", new: "new", popular: "hot", hot: "hot", combo: "combo", pronto: "soon", "llega pronto": "soon", soon: "soon" };
+  const catId = v => {
+    const n = norm(v);
+    const c = CATEGORIES.find(c => c.id === n || norm(c.name) === n);
+    return c ? c.id : (n || "accesorios");
+  };
+  const imgPath = v => {
+    v = String(v || "").trim();
+    if (!v) return "";
+    return /^(https?:)?\/\//.test(v) || v.includes("/") ? v : "assets/productos/" + v;
+  };
+
+  function build(text) {
+    const rows = parseCSV(text).filter(r => r.some(x => String(x).trim() !== ""));
+    if (rows.length < 2) return null;
+    const head = rows[0].map(norm);
+    const col = name => head.indexOf(name);
+    const C = { id: col("id"), nombre: col("nombre"), cat: col("categoria"), precio: col("precio"), stock: col("stock"),
+      tag: col("etiqueta"), rank: col("destacado"), img: col("imagen"), vis: col("visible") };
+    if (C.nombre < 0 || C.precio < 0) return null;
+    const get = (r, i) => i >= 0 ? (r[i] || "") : "";
+    const list = [];
+    rows.slice(1).forEach((r, i) => {
+      const name = get(r, C.nombre).trim();
+      if (!name) return;
+      const vis = norm(get(r, C.vis));
+      if (vis === "no" || vis === "false" || vis === "0") return;
+      const st = get(r, C.stock).trim();
+      list.push({
+        id: num(get(r, C.id)) || 1000 + i,
+        name,
+        cat: catId(get(r, C.cat)),
+        price: num(get(r, C.precio)),
+        img: imgPath(get(r, C.img)),
+        tag: TAGMAP[norm(get(r, C.tag))] || "",
+        rank: num(get(r, C.rank)),
+        stock: st === "" ? 1 : num(st)
+      });
+    });
+    return list.length ? list : null;
+  }
+
+  const timer = setTimeout(go, 6000);
+  fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(text => {
+      if (started) return;
+      const list = build(text);
+      if (list) { PRODUCTS.length = 0; list.forEach(p => PRODUCTS.push(p)); }
+    })
+    .catch(() => {})
+    .finally(() => { clearTimeout(timer); go(); });
 })();
