@@ -329,3 +329,17 @@ body{background-color:#FBFAF8;background-image:radial-gradient(rgba(215,0,30,.07
 @media (min-width:900px){.rv-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .faq p{display:block;padding:0 40px 18px 38px;line-height:1.65}
 .faq details{padding:0 12px}
+/* v3.9: tarjetas con aire y sombra */
+.pcard{padding:10px 12px 14px;border:1px solid #ECE9E4;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 16px -8px rgba(0,0,0,.12);transition:box-shadow .2s,transform .2s}
+.pcard:hover{box-shadow:0 2px 4px rgba(0,0,0,.05),0 14px 28px -12px rgba(0,0,0,.22);transform:translateY(-2px)}
+.pcard .p-media{border:0;border-radius:8px;margin:-2px -4px 10px}
+.pcard .p-tags{min-height:0}
+.pcard .add-btn{margin-top:auto}
+.pcard .rank-num{top:16px;left:16px}
+@media (prefers-reduced-motion:reduce){.pcard,.pcard:hover{transition:none;transform:none}}
+/* v3.10: imagen a todo lo ancho, solo texto y botón con margen */
+.pcard{padding:0 0 14px;overflow:hidden}
+.pcard .p-media{margin:0 0 10px;border-radius:0;border-bottom:1px solid #ECE9E4}
+.pcard>:not(.p-media):not(.rank-num){margin-left:12px;margin-right:12px}
+.pcard .add-btn{width:auto}
+.pcard .rank-num{top:8px;left:8px}
