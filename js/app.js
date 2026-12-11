@@ -127,6 +127,12 @@ function fzStart() {
     $("#resultInfo").textContent = `${label} · ${list.length} ${list.length === 1 ? "producto" : "productos"}`;
   }
 
+  /* ---------- Estadísticas (GoatCounter) ---------- */
+  const slug = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function track(path, title) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title: title || path, event: true }); } catch (_) {}
+  }
+
   /* ---------- Agregar al carrito ---------- */
   document.addEventListener("click", e => {
     const btn = e.target.closest(".add-btn");
@@ -142,6 +148,7 @@ function fzStart() {
     btn.innerHTML = ICONS.check + "Agregado";
     setTimeout(() => { btn.classList.remove("added"); btn.innerHTML = ICONS.cart + "Agregar al carrito"; }, 1200);
     toast(`${byId(id).name} agregado al carrito`);
+    track("carrito-agregar/" + slug(byId(id).name), "Agregado al carrito: " + byId(id).name);
     const c = $("#cartCount"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
   });
 
@@ -149,7 +156,7 @@ function fzStart() {
   const drawer = $("#drawer"), overlay = $("#overlay");
   function openCart() { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); overlay.hidden = false; document.body.style.overflow = "hidden"; $("#cartClose").focus(); }
   function closeCart() { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); overlay.hidden = true; document.body.style.overflow = ""; $("#cartOpen").focus(); }
-  $("#cartOpen").addEventListener("click", openCart);
+  $("#cartOpen").addEventListener("click", () => { openCart(); track("carrito-abrir", "Abrió el carrito"); });
   $("#cartClose").addEventListener("click", closeCart);
   overlay.addEventListener("click", closeCart);
   drawer.addEventListener("keydown", e => { if (e.key === "Escape") closeCart(); });
@@ -231,11 +238,13 @@ function fzStart() {
       `*Datos de envío*\nNombre: ${d.nombre}\nCédula: ${ced}\nCelular: ${cel}\nDepartamento: ${d.departamento}\nCiudad: ${d.ciudad}\nDirección: ${d.direccion}\nBarrio: ${d.barrio}` +
       (d.indicaciones ? `\nIndicaciones: ${d.indicaciones}` : "") +
       `\n\nPago: ${d.pago || "Contraentrega"}` + (d.notas ? `\nNotas: ${d.notas}` : "");
+    track("pedido-whatsapp", "Pedido enviado por WhatsApp (" + money(total()) + ")");
     window.open(waLink(msg), "_blank", "noopener");
   });
   document.querySelectorAll(".js-wa-general").forEach(a => {
     a.href = waLink(`Hola ${STORE_CONFIG.name}, quiero información sobre sus productos.`);
     a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", () => track("whatsapp-contacto", "Clic en WhatsApp (contacto)"));
   });
 
   /* ---------- Varios ---------- */
@@ -264,7 +273,7 @@ function fzStart() {
     $("#lightbox").hidden = false; document.body.style.overflow = "hidden"; $("#lbClose").focus();
   };
   const lbClose = () => { $("#lightbox").hidden = true; document.body.style.overflow = ""; if (lbLast) lbLast.focus(); };
-  document.addEventListener("click", e => { const z = e.target.closest("[data-zoom]"); if (z) lbOpen(Number(z.dataset.zoom), z); });
+  document.addEventListener("click", e => { const z = e.target.closest("[data-zoom]"); if (z) { lbOpen(Number(z.dataset.zoom), z); const p = byId(Number(z.dataset.zoom)); if (p) track("ver-foto/" + slug(p.name), "Vio la foto: " + p.name); } });
   $("#lbClose").addEventListener("click", lbClose);
   $("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") lbClose(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#lightbox").hidden) lbClose(); });
@@ -311,6 +320,13 @@ function fzStart() {
      se leen de la hoja. Si falla o tarda, se usan los de products.js. */
 (function () {
   "use strict";
+  const gc = typeof STORE_CONFIG !== "undefined" && STORE_CONFIG.goatcounter;
+  if (gc) {
+    const sc = document.createElement("script");
+    sc.async = true; sc.src = "https://gc.zgo.at/count.js";
+    sc.dataset.goatcounter = `https://${gc}.goatcounter.com/count`;
+    document.head.appendChild(sc);
+  }
   const url = (typeof STORE_CONFIG !== "undefined" && STORE_CONFIG.sheetCsv) || "";
   let started = false;
   const go = () => { if (started) return; started = true; fzStart(); };
