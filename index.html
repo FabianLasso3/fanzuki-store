@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fanzuki | Figuras de anime en Colombia - Fanzuki Store</title>
-<meta name="description" content="Fanzuki (Fanzuki Store): tienda de figuras de anime, peluches y llaveros de Dragon Ball, One Piece, Naruto, Jujutsu Kaisen y más. Desde Pasto con envíos a toda Colombia y pago contraentrega.">
+<meta name="description" content="Fanzuki (Fanzuki Store): tienda de figuras de anime, peluches y llaveros de Dragon Ball, One Piece, Naruto, Jujutsu Kaisen y más. Desde Pasto con envíos a toda Colombia, envío gratis desde $150.000 y pago contraentrega.">
 <link rel="canonical" href="https://fanzuki.store/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#D7001E">
@@ -74,17 +74,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=3.14">
+<link rel="stylesheet" href="css/styles.css?v=3.15">
 </head>
 <body>
 
 <div class="notice">
   <div class="container notice-inner">
-    <span><b>全国配送</b> Envíos a toda Colombia</span>
+    <span><b>送料無料</b> Envío gratis desde $150.000</span>
     <span class="sep" aria-hidden="true"></span>
     <span><b>代金引換</b> Pago contraentrega</span>
     <span class="sep hide-sm" aria-hidden="true"></span>
-    <span class="hide-sm"><b>追跡</b> Envío con guía de rastreo</span>
+    <span class="hide-sm"><b>全国配送</b> Envíos a toda Colombia con guía</span>
   </div>
 </div>
 
@@ -147,7 +147,7 @@
   <section class="perks container" aria-label="Beneficios">
     <div class="perk">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
-      <div><strong>Envío nacional</strong><span>A toda Colombia</span></div>
+      <div><strong>Envío gratis</strong><span>En compras desde $150.000</span></div>
     </div>
     <div class="perk">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg>
@@ -214,7 +214,7 @@
         <span class="g-step">STEP 02</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg>
         <h3>Envía el pedido por WhatsApp</h3>
-        <p>Llenas tus datos de envío y el pedido nos llega listo. Te confirmamos el valor del envío.</p>
+        <p>Llenas tus datos de envío y el pedido nos llega listo. El envío es gratis desde $150.000.</p>
       </li>
       <li>
         <span class="g-step">STEP 03</span>
@@ -284,7 +284,7 @@
       </details>
       <details>
         <summary><b>Q</b>¿Cuánto cuesta el envío?</summary>
-        <p>Depende de tu ciudad. Te confirmamos el valor exacto por WhatsApp antes de despachar tu pedido.</p>
+        <p>Es gratis en compras desde $150.000. Si tu compra es menor, el valor depende de tu ciudad y te lo confirmamos por WhatsApp antes de despachar tu pedido.</p>
       </details>
       <details>
         <summary><b>Q</b>¿Y si mi producto llega con un problema?</summary>
@@ -351,7 +351,11 @@
     <form class="checkout" id="checkout" novalidate>
       <div class="totals">
         <div><span>Subtotal</span><strong id="cartTotal">$0</strong></div>
-        <div class="muted"><span>Envío</span><span>Se confirma por WhatsApp</span></div>
+        <div class="muted" id="shipRow"><span>Envío</span><span id="shipVal">Se confirma por WhatsApp</span></div>
+      </div>
+      <div class="ship-meter" id="shipMeter">
+        <p id="shipMsg"></p>
+        <div class="ship-bar"><span id="shipFill"></span></div>
       </div>
       <p class="soon-note" id="soonNote" hidden>Tu pedido incluye productos que <b>llegan pronto</b>. Te escribimos para apartarlos con un abono y te avisamos apenas lleguen.</p>
       <h3>Datos de envío</h3>
@@ -379,14 +383,14 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg>
         Enviar pedido por WhatsApp
       </button>
-      <p class="pay-note">Te confirmamos el valor del envío por WhatsApp antes de despachar.</p>
+      <p class="pay-note" id="payNote">Te confirmamos el valor del envío por WhatsApp antes de despachar.</p>
     </form>
   </div>
 </aside>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/products.js?v=3.14"></script>
-<script src="js/app.js?v=3.14"></script>
+<script src="js/products.js?v=3.15"></script>
+<script src="js/app.js?v=3.15"></script>
 </body>
 </html>
