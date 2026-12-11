@@ -343,3 +343,12 @@ body{background-color:#FBFAF8;background-image:radial-gradient(rgba(215,0,30,.07
 .pcard>:not(.p-media):not(.rank-num){margin-left:12px;margin-right:12px}
 .pcard .add-btn{width:auto}
 .pcard .rank-num{top:8px;left:8px}
+/* v3.11: más margen a los lados en portátiles y pantallas grandes */
+@media (min-width:1024px){
+  .container{padding-left:48px;padding-right:48px;max-width:1360px}
+  .perks.container{width:calc(100% - 96px);max-width:1264px}
+}
+@media (min-width:1600px){
+  .container{max-width:1600px;padding-left:64px;padding-right:64px}
+  .perks.container{width:calc(100% - 128px);max-width:1472px}
+}
