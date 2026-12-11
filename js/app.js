@@ -26,7 +26,7 @@
   const cat = id => CATEGORIES.find(c => c.id === id) || { name: "", jp: "" };
   const byId = id => PRODUCTS.find(p => p.id === id);
   const stockOf = p => (p && Number.isFinite(p.stock)) ? p.stock : 1;
-  const media = p => p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : (ICONS[p.cat] || ICONS.accesorios);
+  const media = p => p.img ? `<button type="button" class="p-zoom" data-zoom="${p.id}" aria-label="Ver imagen grande de ${p.name}"><img src="${p.img}" alt="${p.name}" loading="lazy"></button>` : (ICONS[p.cat] || ICONS.accesorios);
 
   /* ---------- Carrito guardado en el navegador ---------- */
   const STORAGE_KEY = "fanzuki_cart_v1";
@@ -235,8 +235,29 @@
   }
   $("#igLink").href = STORE_CONFIG.instagram;
   $("#ttLink").href = STORE_CONFIG.tiktok;
+  $("#fbLink").href = STORE_CONFIG.facebook;
+  $("#mpLink").href = STORE_CONFIG.marketplace;
+  $("#mpLink2").href = STORE_CONFIG.marketplace;
   $("#year").textContent = new Date().getFullYear();
 
+
+  /* ---------- Imagen grande (modal) ---------- */
+  let lbId = null, lbLast = null;
+  const lbOpen = (id, from) => {
+    const p = byId(id); if (!p || !p.img) return;
+    lbId = id; lbLast = from;
+    $("#lbImg").src = p.img; $("#lbImg").alt = p.name;
+    $("#lbName").textContent = p.name; $("#lbPrice").textContent = money(p.price);
+    const out = stockOf(p) <= 0;
+    $("#lbAdd").disabled = out; $("#lbAdd").textContent = out ? "Agotado" : "Agregar al carrito";
+    $("#lightbox").hidden = false; document.body.style.overflow = "hidden"; $("#lbClose").focus();
+  };
+  const lbClose = () => { $("#lightbox").hidden = true; document.body.style.overflow = ""; if (lbLast) lbLast.focus(); };
+  document.addEventListener("click", e => { const z = e.target.closest("[data-zoom]"); if (z) lbOpen(Number(z.dataset.zoom), z); });
+  $("#lbClose").addEventListener("click", lbClose);
+  $("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") lbClose(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#lightbox").hidden) lbClose(); });
+  $("#lbAdd").addEventListener("click", () => { const b = document.querySelector(`.add-btn[data-id="${lbId}"]`); lbClose(); if (b) b.click(); });
   renderProducts();
   renderCart();
 

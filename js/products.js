@@ -11,8 +11,10 @@
 const STORE_CONFIG = {
   name: "Fanzuki Store",
   whatsapp: "573154589693",
-  instagram: "#",
-  tiktok: "#"
+  instagram: "https://www.instagram.com/fanzuki.store/",
+  tiktok: "https://www.tiktok.com/@fanzuki_store",
+  facebook: "https://www.facebook.com/profile.php?id=61596839307871",
+  marketplace: "https://www.facebook.com/marketplace/profile/61567695801644/"
 };
 
 const CATEGORIES = [
@@ -33,7 +35,7 @@ const PRODUCTS = [
   { id: 4 , name: "Figura Gojo 31 cm - Jujutsu Kaisen", cat: "figuras", price: 65000, img: "assets/productos/gojo-v2.jpg", tag: "new", rank: 3, stock: 1 },
   { id: 5 , name: "Figura Tanjiro Dragón de Agua - Demon Slayer", cat: "figuras", price: 60000, img: "assets/productos/tanjiro-v2.jpg", tag: "new", rank: 4, stock: 1 },
   { id: 6 , name: "Figura Naruto modo Sabio de los Seis Caminos", cat: "figuras", price: 70000, img: "assets/productos/naruto-sabio-v3.jpg", tag: "soon", rank: 0, stock: 1 },
-  { id: 7 , name: "Figura Luffy Haki - One Piece", cat: "figuras", price: 65000, img: "assets/productos/luffy-haki-v3.jpg", tag: "", rank: 0, stock: 1 },
+  { id: 7 , name: "Figura Luffy Haki - One Piece", cat: "figuras", price: 65000, img: "assets/productos/luffy-haki-v3.jpg", tag: "", rank: 0, stock: 0 },
   { id: 8 , name: "Figura Sukuna (Yuji doble cara) - Jujutsu Kaisen", cat: "figuras", price: 65000, img: "assets/productos/yuji-doble-v2.jpg", tag: "new", rank: 5, stock: 1 },
   { id: 9 , name: "Figura Guts con espada - Berserk", cat: "figuras", price: 60000, img: "assets/productos/guts-v3.jpg", tag: "soon", rank: 0, stock: 1 },
   { id: 10, name: "Figura Kakashi Raikiri - Naruto", cat: "figuras", price: 55000, img: "assets/productos/kakashi-raikiri-v3.jpg", tag: "soon", rank: 0, stock: 1 },
