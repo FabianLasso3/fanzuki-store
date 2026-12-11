@@ -164,6 +164,17 @@ function fzStart() {
     $("#checkout").hidden = list.length === 0;
     $("#cartTotal").textContent = money(total());
     $("#soonNote").hidden = !list.some(x => x.p.tag === "soon");
+    const free = Number(STORE_CONFIG.freeShipping) || 0, sub = total();
+    $("#shipMeter").hidden = !free;
+    if (free) {
+      const ok = sub >= free;
+      $("#shipMsg").innerHTML = ok ? "<b>Tu pedido tiene envío gratis</b>" : `Te faltan <b>${money(free - sub)}</b> para el envío gratis`;
+      $("#shipFill").style.width = Math.min(100, sub / free * 100) + "%";
+      $("#shipMeter").classList.toggle("done", ok);
+      $("#shipVal").textContent = ok ? "Gratis" : "Se confirma por WhatsApp";
+      $("#shipRow").classList.toggle("free", ok);
+      $("#payNote").hidden = ok;
+    }
     $("#cartList").innerHTML = list.map(({ p, qty }) => `
       <li class="cart-item">
         <span class="ci-thumb">${media(p)}</span>
@@ -216,7 +227,7 @@ function fzStart() {
     const lines = items().map(({ p, qty }) => `• ${qty} x ${p.name} = ${money(p.price * qty)}${p.tag === "soon" ? " (llega pronto: quiero apartarlo)" : ""}`);
     const msg =
       `Hola ${STORE_CONFIG.name}, quiero hacer este pedido:\n\n` + lines.join("\n") +
-      `\n\nSubtotal: ${money(total())}\nEnvío: por confirmar\n\n` +
+      `\n\nSubtotal: ${money(total())}\nEnvío: ${(STORE_CONFIG.freeShipping && total() >= STORE_CONFIG.freeShipping) ? "Gratis (compra desde " + money(STORE_CONFIG.freeShipping) + ")" : "por confirmar"}\n\n` +
       `*Datos de envío*\nNombre: ${d.nombre}\nCédula: ${ced}\nCelular: ${cel}\nDepartamento: ${d.departamento}\nCiudad: ${d.ciudad}\nDirección: ${d.direccion}\nBarrio: ${d.barrio}` +
       (d.indicaciones ? `\nIndicaciones: ${d.indicaciones}` : "") +
       `\n\nPago: ${d.pago || "Contraentrega"}` + (d.notas ? `\nNotas: ${d.notas}` : "");

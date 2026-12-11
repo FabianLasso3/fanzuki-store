@@ -17,6 +17,8 @@ const STORE_CONFIG = {
   marketplace: "https://www.facebook.com/marketplace/profile/61567695801644/",
   // Enlace CSV de la hoja de Google publicada (Archivo > Compartir > Publicar en la web > CSV).
   // Si está vacío o falla, la tienda usa la lista PRODUCTS de abajo.
+  // Envío gratis desde este valor (COP). 0 = sin envío gratis.
+  freeShipping: 150000,
   sheetCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrywF90zrPLB57fnIDO0h9nHXs1vHKA_m-ywQlR7oTJjAyxADFY57t0hMFe4WNAKxGDVfZG1ZPSfmP/pub?gid=434621916&single=true&output=csv"
 };
 
