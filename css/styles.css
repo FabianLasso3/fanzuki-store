@@ -352,3 +352,14 @@ body{background-color:#FBFAF8;background-image:radial-gradient(rgba(215,0,30,.07
   .container{max-width:1600px;padding-left:64px;padding-right:64px}
   .perks.container{width:calc(100% - 128px);max-width:1472px}
 }
+
+/* v3.15 envío gratis */
+.ship-meter{margin:10px 0 4px;padding:10px 12px;border:1px solid #ECE9E4;border-radius:10px;background:#FBF8F4}
+.ship-meter p{margin:0 0 8px;font-size:.88rem;color:#444}
+.ship-meter b{color:#D7001C}
+.ship-bar{height:6px;border-radius:99px;background:#ECE6DF;overflow:hidden}
+.ship-bar span{display:block;height:100%;width:0;background:#D7001C;border-radius:99px;transition:width .3s}
+.ship-meter.done{background:#EFF8F1;border-color:#CFE8D6}
+.ship-meter.done b{color:#1E7B3A}
+.ship-meter.done .ship-bar span{background:#1E7B3A}
+#shipRow.free span:last-child{color:#1E7B3A;font-weight:700}
