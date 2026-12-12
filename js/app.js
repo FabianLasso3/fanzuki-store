@@ -288,13 +288,15 @@ function fzStart() {
     const ld = {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      "name": "Productos de Fanzuki Store",
+      "name": "Productos de Fanzuki",
       "itemListElement": PRODUCTS.map((p, i) => ({
         "@type": "ListItem",
         "position": i + 1,
         "item": {
           "@type": "Product",
           "name": p.name,
+          "description": p.desc || `${p.name}. ${cat(p.cat).name} de anime en Fanzuki, tienda en Pasto con envíos a toda Colombia y pago contraentrega.`,
+          "sku": "FZ-" + p.id,
           "image": p.img ? base + p.img : undefined,
           "category": cat(p.cat).name,
           "offers": {
@@ -303,7 +305,8 @@ function fzStart() {
             "priceCurrency": "COP",
             "availability": avail(p),
             "url": base + "#productos",
-            "seller": { "@id": base + "#store" }
+            "seller": { "@id": base + "#store" },
+            "hasMerchantReturnPolicy": { "@id": base + "#devoluciones" }
           }
         }
       }))
@@ -367,7 +370,7 @@ function fzStart() {
     const head = rows[0].map(norm);
     const col = name => head.indexOf(name);
     const C = { id: col("id"), nombre: col("nombre"), cat: col("categoria"), precio: col("precio"), stock: col("stock"),
-      tag: col("etiqueta"), rank: col("destacado"), img: col("imagen"), vis: col("visible") };
+      tag: col("etiqueta"), rank: col("destacado"), img: col("imagen"), vis: col("visible"), desc: col("descripcion") };
     if (C.nombre < 0 || C.precio < 0) return null;
     const get = (r, i) => i >= 0 ? (r[i] || "") : "";
     const list = [];
@@ -385,7 +388,8 @@ function fzStart() {
         img: imgPath(get(r, C.img)),
         tag: TAGMAP[norm(get(r, C.tag))] || "",
         rank: num(get(r, C.rank)),
-        stock: st === "" ? 1 : num(st)
+        stock: st === "" ? 1 : num(st),
+        desc: get(r, C.desc).trim()
       });
     });
     return list.length ? list : null;
