@@ -86,13 +86,34 @@ function fzStart() {
     $("#productos").scrollIntoView({ behavior: "smooth" });
   });
 
+  /* ---------- Series (columna "serie" de la hoja; si está vacía se deduce del nombre) ---------- */
+  const SERIES_KEYS = [
+    ["Dragon Ball", /dragon ?ball|goku|gohan|vegeta|beerus/i],
+    ["One Piece", /one piece|luffy|shanks|ace\b|sunny|sombrero de paja/i],
+    ["Naruto", /naruto|kakashi|itachi|might guy/i],
+    ["Demon Slayer", /demon slayer|tanjiro|nezuko|zenitsu|inosuke|rengoku|obanai/i],
+    ["Jujutsu Kaisen", /jujutsu|gojo|sukuna|yuji/i],
+    ["BTS", /\bbts\b|bt21/i],
+    ["Harry Potter", /harry potter|hogwarts|marcap/i],
+    ["Hollow Knight", /hollow|hornet|quirrel/i],
+    ["Chainsaw Man", /chainsaw|denji/i],
+    ["Berserk", /berserk|guts/i],
+    ["Death Note", /death note|ryuk/i],
+    ["Pokémon", /pok[eé]mon|pikachu/i],
+    ["Nintendo", /yoshi|mario/i]
+  ];
+  PRODUCTS.forEach(p => {
+    if (!p.serie) { const m = SERIES_KEYS.find(([, rx]) => rx.test(p.name)); p.serie = m ? m[0] : "Otros"; }
+  });
+  const inStock = p => stockOf(p) > 0;
+
   /* ---------- Ranking ---------- */
-  const ranked = PRODUCTS.filter(p => p.rank > 0).sort((a, b) => a.rank - b.rank).slice(0, 5);
+  const ranked = PRODUCTS.filter(p => p.rank > 0 && inStock(p)).sort((a, b) => a.rank - b.rank).slice(0, 5);
   $("#rankRow").innerHTML = ranked.map((p, i) => card(p, i + 1)).join("");
   if (!ranked.length) $("#ranking").hidden = true;
 
   /* ---------- Filtros, orden y búsqueda ---------- */
-  const state = { cat: "all", sort: "default", q: "" };
+  const state = { cat: "all", sort: "default", q: "", serie: "all" };
   $("#tabs").innerHTML = `<button class="tab" data-cat="all" aria-pressed="true">Todo</button>` +
     used.map(c => `<button class="tab" data-cat="${c.id}" aria-pressed="false">${c.name}</button>`).join("");
   $("#tabs").addEventListener("click", e => {
@@ -100,6 +121,21 @@ function fzStart() {
     if (t) setFilter(t.dataset.cat);
   });
   $("#sortSelect").addEventListener("change", e => { state.sort = e.target.value; renderProducts(); });
+  function renderSeries() {
+    const base = state.cat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === state.cat);
+    const count = {};
+    base.forEach(p => { count[p.serie] = (count[p.serie] || 0) + 1; });
+    const names = Object.keys(count).sort((a, b) => (a === "Otros") - (b === "Otros") || count[b] - count[a] || a.localeCompare(b));
+    if (state.serie !== "all" && !count[state.serie]) state.serie = "all";
+    $("#series").hidden = names.length < 2;
+    $("#series").innerHTML = `<span class="series-label">Serie</span><button class="chip" data-serie="all" aria-pressed="${state.serie === "all"}">Todas</button>` +
+      names.map(n => `<button class="chip" data-serie="${n}" aria-pressed="${state.serie === n}">${n} <span>${count[n]}</span></button>`).join("");
+  }
+  $("#series").addEventListener("click", e => {
+    const c = e.target.closest(".chip");
+    if (!c) return;
+    state.serie = c.dataset.serie; renderSeries(); renderProducts();
+  });
 
   const normalize = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   $("#searchForm").addEventListener("submit", e => {
@@ -116,7 +152,7 @@ function fzStart() {
 
   function setFilter(c) {
     state.cat = c; state.q = ""; $("#searchInput").value = "";
-    syncFilterUI(); renderProducts();
+    syncFilterUI(); renderSeries(); renderProducts();
   }
   function syncFilterUI() {
     document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", String(t.dataset.cat === state.cat)));
@@ -126,16 +162,18 @@ function fzStart() {
   function renderProducts() {
     let list = PRODUCTS.slice();
     if (state.cat !== "all") list = list.filter(p => p.cat === state.cat);
+    if (state.serie !== "all") list = list.filter(p => p.serie === state.serie);
     if (state.q) {
       const q = normalize(state.q);
-      list = list.filter(p => normalize(p.name + " " + cat(p.cat).name).includes(q));
+      list = list.filter(p => normalize(p.name + " " + cat(p.cat).name + " " + p.serie).includes(q));
     }
     if (state.sort === "low") list.sort((a, b) => a.price - b.price);
     if (state.sort === "high") list.sort((a, b) => b.price - a.price);
     if (state.sort === "new") list.sort((a, b) => (b.tag === "new") - (a.tag === "new"));
+    list.sort((a, b) => inStock(b) - inStock(a)); // agotados al final (orden estable)
     $("#productGrid").innerHTML = list.map(p => card(p)).join("");
     $("#noResults").hidden = list.length > 0;
-    const label = state.q ? `Resultados para "${state.q}"` : (state.cat === "all" ? "Todos los productos" : cat(state.cat).name);
+    const label = state.q ? `Resultados para "${state.q}"` : [state.cat === "all" ? "Todos los productos" : cat(state.cat).name, state.serie !== "all" ? state.serie : ""].filter(Boolean).join(" · ");
     $("#resultInfo").textContent = `${label} · ${list.length} ${list.length === 1 ? "producto" : "productos"}`;
   }
 
@@ -290,6 +328,7 @@ function fzStart() {
   $("#lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") lbClose(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#lightbox").hidden) lbClose(); });
   $("#lbAdd").addEventListener("click", () => { const b = document.querySelector(`.add-btn[data-id="${lbId}"]`); lbClose(); if (b) b.click(); });
+  renderSeries();
   renderProducts();
   renderCart();
 
@@ -382,7 +421,7 @@ function fzStart() {
     const head = rows[0].map(norm);
     const col = name => head.indexOf(name);
     const C = { id: col("id"), nombre: col("nombre"), cat: col("categoria"), precio: col("precio"), stock: col("stock"),
-      tag: col("etiqueta"), rank: col("destacado"), img: col("imagen"), vis: col("visible"), desc: col("descripcion"), off: col("descuento") };
+      tag: col("etiqueta"), rank: col("destacado"), img: col("imagen"), vis: col("visible"), desc: col("descripcion"), off: col("descuento"), serie: col("serie") };
     if (C.nombre < 0 || C.precio < 0) return null;
     const get = (r, i) => i >= 0 ? (r[i] || "") : "";
     const list = [];
@@ -402,7 +441,8 @@ function fzStart() {
         rank: num(get(r, C.rank)),
         stock: st === "" ? 1 : num(st),
         desc: get(r, C.desc).trim(),
-        off: num(get(r, C.off))
+        off: num(get(r, C.off)),
+        serie: get(r, C.serie).trim()
       });
     });
     return list.length ? list : null;
