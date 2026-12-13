@@ -363,3 +363,9 @@ body{background-color:#FBFAF8;background-image:radial-gradient(rgba(215,0,30,.07
 .ship-meter.done b{color:#1E7B3A}
 .ship-meter.done .ship-bar span{background:#1E7B3A}
 #shipRow.free span:last-child{color:#1E7B3A;font-weight:700}
+
+/* v3.19 descuentos */
+.p-old{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+.p-off{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--red);border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:middle}
+.ci-price .p-old{font-size:12px}
+.lb-price .p-old{font-size:14px}
