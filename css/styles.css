@@ -369,3 +369,11 @@ body{background-color:#FBFAF8;background-image:radial-gradient(rgba(215,0,30,.07
 .p-off{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--red);border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:middle}
 .ci-price .p-old{font-size:12px}
 .lb-price .p-old{font-size:14px}
+/* v3.20 filtro por serie */
+.series{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-6px 0 18px;padding-bottom:2px}
+.series::-webkit-scrollbar{display:none}
+.series-label{flex-shrink:0;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.chip{flex-shrink:0;font-family:var(--body);font-size:12px;font-weight:600;padding:6px 11px;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:999px;cursor:pointer;min-height:32px}
+.chip span{color:var(--muted);font-weight:500;margin-left:2px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed="true"] span{color:#ddd}
