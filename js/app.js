@@ -1,6 +1,18 @@
 function fzStart() {
   "use strict";
 
+  /* ---------- Descuentos (columna "descuento" de la hoja, en %) ---------- */
+  PRODUCTS.forEach(p => {
+    const d = Number(p.off) || 0;
+    if (d > 0 && d < 100 && !p.oldPrice) {
+      p.oldPrice = p.price;
+      p.price = Math.round(p.price * (1 - d / 100) / 1000) * 1000;
+    }
+  });
+  const priceHTML = p => p.oldPrice
+    ? `${money(p.price)} <s class="p-old">${money(p.oldPrice)}</s> <span class="p-off">-${p.off}%</span>`
+    : money(p.price);
+
   /* ---------- Íconos por categoría ---------- */
   const ICONS = {
     figuras: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3"/><path d="M8 21v-3l-2-5 6-3 6 3-2 5v3"/><path d="M5 21h14"/></svg>',
@@ -46,7 +58,7 @@ function fzStart() {
         <div class="p-tags">${TAGS[p.tag] || ""}</div>
         <span class="p-cat">${cat(p.cat).name}</span>
         <h3 class="p-name">${p.name}</h3>
-        <div class="p-price">${money(p.price)}</div>
+        <div class="p-price">${priceHTML(p)}</div>
         ${stockOf(p) <= 0 ? `<p class="p-stock">Agotado</p>` : stockOf(p) === 1 ? `<p class="p-stock last">Última unidad</p>` : `<p class="p-stock">Quedan ${stockOf(p)} unidades</p>`}
         <button class="add-btn" data-id="${p.id}" ${stockOf(p) <= 0 ? "disabled" : ""} aria-label="Agregar ${p.name} al carrito">${ICONS.cart}${stockOf(p) <= 0 ? "Agotado" : "Agregar al carrito"}</button>
       </article>`;
@@ -185,7 +197,7 @@ function fzStart() {
     $("#cartList").innerHTML = list.map(({ p, qty }) => `
       <li class="cart-item">
         <span class="ci-thumb">${media(p)}</span>
-        <div><p class="ci-name">${p.name}</p><p class="ci-price">${money(p.price)}</p>${qty >= stockOf(p) ? `<p class="ci-max">${stockOf(p) === 1 ? "Única unidad disponible" : "Máximo disponible"}</p>` : ""}</div>
+        <div><p class="ci-name">${p.name}</p><p class="ci-price">${money(p.price)}${p.oldPrice ? ` <s class="p-old">${money(p.oldPrice)}</s>` : ""}</p>${qty >= stockOf(p) ? `<p class="ci-max">${stockOf(p) === 1 ? "Única unidad disponible" : "Máximo disponible"}</p>` : ""}</div>
         <div class="qty">
           <button data-act="minus" data-id="${p.id}" aria-label="Quitar uno">−</button>
           <span>${qty}</span>
@@ -231,7 +243,7 @@ function fzStart() {
       return;
     }
     $("#formError").textContent = "";
-    const lines = items().map(({ p, qty }) => `• ${qty} x ${p.name} = ${money(p.price * qty)}${p.tag === "soon" ? " (llega pronto: quiero apartarlo)" : ""}`);
+    const lines = items().map(({ p, qty }) => `• ${qty} x ${p.name} = ${money(p.price * qty)}${p.oldPrice ? ` (con ${p.off}% de descuento)` : ""}${p.tag === "soon" ? " (llega pronto: quiero apartarlo)" : ""}`);
     const msg =
       `Hola ${STORE_CONFIG.name}, quiero hacer este pedido:\n\n` + lines.join("\n") +
       `\n\nSubtotal: ${money(total())}\nEnvío: ${(STORE_CONFIG.freeShipping && total() >= STORE_CONFIG.freeShipping) ? "Gratis (compra desde " + money(STORE_CONFIG.freeShipping) + ")" : "por confirmar"}\n\n` +
@@ -267,7 +279,7 @@ function fzStart() {
     const p = byId(id); if (!p || !p.img) return;
     lbId = id; lbLast = from;
     $("#lbImg").src = p.img; $("#lbImg").alt = p.name;
-    $("#lbName").textContent = p.name; $("#lbPrice").textContent = money(p.price);
+    $("#lbName").textContent = p.name; $("#lbPrice").innerHTML = priceHTML(p);
     const out = stockOf(p) <= 0;
     $("#lbAdd").disabled = out; $("#lbAdd").textContent = out ? "Agotado" : "Agregar al carrito";
     $("#lightbox").hidden = false; document.body.style.overflow = "hidden"; $("#lbClose").focus();
@@ -370,7 +382,7 @@ function fzStart() {
     const head = rows[0].map(norm);
     const col = name => head.indexOf(name);
     const C = { id: col("id"), nombre: col("nombre"), cat: col("categoria"), precio: col("precio"), stock: col("stock"),
-      tag: col("etiqueta"), rank: col("destacado"), img: col("imagen"), vis: col("visible"), desc: col("descripcion") };
+      tag: col("etiqueta"), rank: col("destacado"), img: col("imagen"), vis: col("visible"), desc: col("descripcion"), off: col("descuento") };
     if (C.nombre < 0 || C.precio < 0) return null;
     const get = (r, i) => i >= 0 ? (r[i] || "") : "";
     const list = [];
@@ -389,7 +401,8 @@ function fzStart() {
         tag: TAGMAP[norm(get(r, C.tag))] || "",
         rank: num(get(r, C.rank)),
         stock: st === "" ? 1 : num(st),
-        desc: get(r, C.desc).trim()
+        desc: get(r, C.desc).trim(),
+        off: num(get(r, C.off))
       });
     });
     return list.length ? list : null;
