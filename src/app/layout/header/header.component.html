@@ -1,0 +1,67 @@
+<header class="header">
+  <div class="container header-inner">
+    <a appSectionLink="inicio" class="logo" aria-label="Fanzuki, inicio">
+      <span class="seal" aria-hidden="true"><span>ファン</span><span>ズキ</span></span>
+      <span class="wordmark"
+        ><span class="wm-name">FANZUKI</span><span class="wm-sub"><i></i>STORE</span></span
+      >
+    </a>
+
+    <form class="search" role="search" (submit)="search($event)">
+      <label for="searchInput" class="sr-only">Buscar productos</label>
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Buscar figuras, peluches, llaveros..."
+        [value]="draft()"
+        (input)="onSearchInput($event)"
+      />
+      <button type="submit" aria-label="Buscar"><app-icon name="search" /></button>
+    </form>
+
+    <div class="header-actions">
+      <a
+        class="hdr-link"
+        [href]="contact.generalWhatsappUrl"
+        target="_blank"
+        rel="noopener"
+        aria-label="Escribir por WhatsApp"
+        (click)="contact.trackContactClick()"
+      >
+        <app-icon name="whatsapp" />
+        <span>WhatsApp</span>
+      </a>
+      <button
+        type="button"
+        class="hdr-link cart-btn"
+        aria-label="Abrir carrito"
+        (click)="openCart($event)"
+      >
+        <app-icon name="cart" />
+        <span>Carrito</span>
+        <b class="cart-count" [class.bump]="bump()">{{ cart.itemCount() }}</b>
+      </button>
+    </div>
+  </div>
+
+  <nav class="catnav" aria-label="Categorías">
+    <div class="container catnav-inner">
+      <a
+        appSectionLink="productos"
+        [class.active]="filters.category() === ALL"
+        (click)="filters.setCategory(ALL)"
+      >
+        <span class="jp">すべて</span><span class="es">Todo</span>
+      </a>
+      @for (category of catalog.categories(); track category.id) {
+        <a
+          appSectionLink="productos"
+          [class.active]="filters.category() === category.id"
+          (click)="filters.setCategory(category.id)"
+        >
+          <span class="jp">{{ category.jp }}</span><span class="es">{{ category.name }}</span>
+        </a>
+      }
+    </div>
+  </nav>
+</header>
