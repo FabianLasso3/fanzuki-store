@@ -61,6 +61,23 @@ export function queryCatalog(
   return list.sort((a, b) => Number(isInStock(b)) - Number(isInStock(a)));
 }
 
+/** Prioridad de relleno en destacados: primero populares, luego nuevos, luego el resto. */
+const FILL_PRIORITY: Readonly<Record<string, number>> = { hot: 0, new: 1 };
+
+/**
+ * Productos para la sección de destacados. Primero van los marcados en la columna
+ * "destacado" (en ese orden); si alguno se agota, el espacio se completa con otros
+ * productos disponibles para mostrar siempre `limit` productos mientras haya stock.
+ */
+export function selectFeatured(products: readonly Product[], limit: number): Product[] {
+  const available = products.filter(isInStock);
+  const ranked = available.filter((p) => p.rank > 0).sort((a, b) => a.rank - b.rank);
+  const fill = available
+    .filter((p) => p.rank <= 0)
+    .sort((a, b) => (FILL_PRIORITY[a.tag] ?? 2) - (FILL_PRIORITY[b.tag] ?? 2));
+  return [...ranked, ...fill].slice(0, limit);
+}
+
 /** Texto que acompaña al título del catálogo: "Figuras · Naruto · 5 productos". */
 export function describeResults(
   criteria: CatalogCriteria,

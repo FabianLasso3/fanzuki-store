@@ -5,8 +5,9 @@ import { timeout } from 'rxjs';
 
 import { CATEGORIES } from '../config/categories';
 import { STORE_CONFIG } from '../config/store-config';
-import { Category, Product, isInStock } from '../models/catalog.models';
+import { Category, Product } from '../models/catalog.models';
 import { parseCatalog } from './catalog-parser';
+import { selectFeatured } from './catalog-query';
 import { CATALOG_SNAPSHOT_CSV } from './catalog-snapshot';
 
 /** De dónde salen los productos que se están mostrando. */
@@ -38,12 +39,9 @@ export class CatalogService {
     CATEGORIES.filter((category) => this.productsState().some((p) => p.category === category.id)),
   );
 
-  /** Destacados disponibles, en el orden de la columna "destacado". */
+  /** Siempre 5 destacados mientras haya stock: los marcados primero, luego se completa con otros. */
   readonly featured = computed<readonly Product[]>(() =>
-    this.productsState()
-      .filter((p) => p.rank > 0 && isInStock(p))
-      .sort((a, b) => a.rank - b.rank)
-      .slice(0, FEATURED_LIMIT),
+    selectFeatured(this.productsState(), FEATURED_LIMIT),
   );
 
   findById(id: number): Product | undefined {

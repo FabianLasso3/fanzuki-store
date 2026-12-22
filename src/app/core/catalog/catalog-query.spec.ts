@@ -1,6 +1,6 @@
 import { CATEGORIES } from '../config/categories';
 import { ALL, CatalogCriteria, Product } from '../models/catalog.models';
-import { countSeries, describeResults, queryCatalog } from './catalog-query';
+import { countSeries, describeResults, queryCatalog, selectFeatured } from './catalog-query';
 
 const product = (overrides: Partial<Product>): Product => ({
   id: 1,
@@ -85,6 +85,27 @@ describe('countSeries', () => {
       'Naruto:1',
       'Otros:2',
     ]);
+  });
+});
+
+describe('selectFeatured', () => {
+  const list: Product[] = [
+    product({ id: 1, rank: 1, stock: 0 }),
+    product({ id: 2, rank: 2 }),
+    product({ id: 3, rank: 3 }),
+    product({ id: 4 }),
+    product({ id: 5, tag: 'new' }),
+    product({ id: 6, tag: 'hot' }),
+    product({ id: 7 }),
+    product({ id: 8, stock: 0 }),
+  ];
+
+  it('pone primero los destacados disponibles y completa con otros hasta el límite', () => {
+    expect(ids(selectFeatured(list, 5))).toEqual([2, 3, 6, 5, 4]);
+  });
+
+  it('nunca muestra agotados y devuelve menos si no hay stock suficiente', () => {
+    expect(ids(selectFeatured(list.slice(0, 3), 5))).toEqual([2, 3]);
   });
 });
 
