@@ -11,6 +11,7 @@ describe('parseCatalog', () => {
     );
     expect(product).toEqual({
       id: 2,
+      slug: 'figura-gohan-ss2',
       name: 'Figura Gohan SS2',
       category: 'figuras',
       price: 75000,
@@ -23,6 +24,14 @@ describe('parseCatalog', () => {
       description: '',
       series: 'Dragon Ball',
     });
+  });
+
+  it('genera slugs únicos aunque se repita el nombre', () => {
+    const csv = `${HEADER}\n1,Llavero Gojo,llaveros,1000,1,,,,si,,\n2,Llavero Gojo,llaveros,1000,1,,,,si,,`;
+    expect(parseCatalog(csv, CATEGORIES).map((p) => p.slug)).toEqual([
+      'llavero-gojo',
+      'llavero-gojo-2',
+    ]);
   });
 
   it('omite filas ocultas o sin nombre', () => {

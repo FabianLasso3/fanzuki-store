@@ -6,25 +6,18 @@
   >
 }
 
-<div class="p-media">
+<a class="p-media" [routerLink]="['/producto', item.slug]" [attr.aria-label]="'Ver ' + item.name">
   @if (item.image) {
-    <button
-      type="button"
-      class="p-zoom"
-      (click)="zoom($event)"
-      [attr.aria-label]="'Ver imagen grande de ' + item.name"
-    >
-      <img
-        [ngSrc]="item.image"
-        [alt]="item.name"
-        fill
-        sizes="(min-width: 960px) 20vw, (min-width: 640px) 33vw, 50vw"
-      />
-    </button>
+    <img
+      [ngSrc]="item.image"
+      [alt]="item.name"
+      fill
+      sizes="(min-width: 960px) 20vw, (min-width: 640px) 33vw, 50vw"
+    />
   } @else {
     <app-icon [name]="icon()" />
   }
-</div>
+</a>
 
 <div class="p-tags">
   @switch (item.tag) {
@@ -43,7 +36,9 @@
   }
 </div>
 <span class="p-cat">{{ category() }}</span>
-<h3 class="p-name">{{ item.name }}</h3>
+<h3 class="p-name">
+  <a [routerLink]="['/producto', item.slug]">{{ item.name }}</a>
+</h3>
 <div class="p-price"><app-price [product]="item" /></div>
 
 @if (soldOut()) {

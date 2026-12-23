@@ -15,6 +15,7 @@ const SERIES_RULES: ReadonlyArray<readonly [string, RegExp]> = [
   ['Death Note', /death note|ryuk/i],
   ['Pokémon', /pok[eé]mon|pikachu/i],
   ['Nintendo', /yoshi|mario/i],
+  ['God of War', /god of war|kratos|espadas del caos/i],
 ];
 
 export function inferSeries(productName: string): string {

@@ -34,8 +34,7 @@ interface Review {
             <div class="rv-top">
               <span class="rv-av" aria-hidden="true">{{ review.name[0] }}</span>
               <div>
-                <b>{{ review.name }}</b
-                ><span>{{ review.date }}</span>
+                <b>{{ review.name }}</b><span>{{ review.date }}</span>
               </div>
             </div>
             <div class="rv-stars" role="img" aria-label="5 de 5 estrellas">

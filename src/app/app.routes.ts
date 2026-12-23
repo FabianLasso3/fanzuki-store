@@ -7,6 +7,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/home/home.page'),
   },
   {
+    path: 'producto/:slug',
+    loadComponent: () => import('./features/product/product.page'),
+  },
+  {
     path: '**',
     title: 'Página no encontrada | Fanzuki Store',
     loadComponent: () => import('./features/not-found/not-found.page'),

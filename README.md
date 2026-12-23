@@ -14,7 +14,9 @@ El catálogo se administra desde una hoja de Google Sheets, el carrito se guarda
 - Barra de progreso hacia el envío gratis y aviso de productos que se apartan con abono.
 - Formulario de envío con validaciones colombianas (celular de 10 dígitos que empieza por 3, cédula de 6 a 10 números) y pedido armado para WhatsApp.
 - Imagen grande del producto, notificaciones, accesibilidad con teclado (foco, Escape, `inert`, `aria-*`).
-- SEO: portada prerenderizada, datos estructurados de schema.org (Store, ItemList, Product, política de devoluciones) y sitemap.
+- Página propia por producto (`/producto/:slug`) con foto grande, descripción, botón de WhatsApp con el producto, compartir y productos relacionados.
+- Tema de Navidad automático (diciembre al 6 de enero, hora de Colombia).
+- SEO: portada y páginas de producto prerenderizadas, metadatos por página, datos estructurados de schema.org (Store, ItemList, Product, política de devoluciones) y sitemap generado en cada build.
 - Estadísticas de eventos con GoatCounter (sin cookies).
 
 ## Stack y decisiones técnicas
@@ -26,7 +28,7 @@ El catálogo se administra desde una hoja de Google Sheets, el carrito se guarda
 | Componentes | `ChangeDetectionStrategy.OnPush`, `input()`, control flow nuevo (`@if`, `@for`, `@switch`, `@let`) |
 | Formularios | Reactive Forms tipados (`NonNullableFormBuilder`) con validadores propios |
 | Rutas | Carga diferida con `loadComponent`, página 404 y scroll a secciones con compensación del encabezado fijo |
-| Renderizado | Prerender (SSG) de la portada + hidratación con `withEventReplay()`; el resto de rutas en el cliente |
+| Renderizado | Prerender (SSG) de la portada y de cada producto (`getPrerenderParams`) + hidratación con `withEventReplay()`; el resto de rutas en el cliente |
 | Imágenes | `NgOptimizedImage` (carga diferida y tamaños responsivos) |
 | Pruebas | Vitest con el builder `@angular/build:unit-test` |
 | Despliegue | GitHub Actions → GitHub Pages con dominio propio |

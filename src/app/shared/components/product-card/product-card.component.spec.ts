@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { CartActionsService } from '../../../core/cart/cart-actions.service';
 import { Product } from '../../../core/models/catalog.models';
@@ -6,6 +7,7 @@ import { ProductCardComponent } from './product-card.component';
 
 const product = (overrides: Partial<Product> = {}): Product => ({
   id: 7,
+  slug: 'producto-7',
   name: 'Figura Gojo',
   category: 'figuras',
   price: 65000,
@@ -37,6 +39,7 @@ describe('ProductCardComponent', () => {
     TestBed.configureTestingModule({
       imports: [ProductCardComponent],
       providers: [
+        provideRouter([]),
         {
           provide: CartActionsService,
           useValue: { add: (p: Product) => (added.push(p), true) },

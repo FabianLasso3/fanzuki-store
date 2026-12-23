@@ -1,9 +1,16 @@
 import { CATEGORIES } from '../config/categories';
 import { ALL, CatalogCriteria, Product } from '../models/catalog.models';
-import { countSeries, describeResults, queryCatalog, selectFeatured } from './catalog-query';
+import {
+  countSeries,
+  describeResults,
+  queryCatalog,
+  selectFeatured,
+  selectRelated,
+} from './catalog-query';
 
 const product = (overrides: Partial<Product>): Product => ({
   id: 1,
+  slug: 'producto',
   name: 'Producto',
   category: 'figuras',
   price: 10000,
@@ -118,5 +125,19 @@ describe('describeResults', () => {
     expect(describeResults(criteria({ query: 'goku' }), 3, '')).toBe(
       'Resultados para "goku" · 3 productos',
     );
+  });
+});
+
+describe('selectRelated', () => {
+  it('prioriza la misma serie, luego la misma categoría, y omite agotados', () => {
+    const base = product({ id: 10, series: 'Naruto', category: 'figuras' });
+    const list = [
+      base,
+      product({ id: 11, series: 'Naruto', category: 'llaveros' }),
+      product({ id: 12, series: 'One Piece', category: 'figuras' }),
+      product({ id: 13, series: 'Naruto', category: 'figuras', stock: 0 }),
+      product({ id: 14, series: 'One Piece', category: 'peluches' }),
+    ];
+    expect(selectRelated(list, base, 4).map((p) => p.id)).toEqual([11, 12]);
   });
 });

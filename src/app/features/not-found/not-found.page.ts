@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
+
+import { PageMetaService } from '../../core/seo/page-meta.service';
 
 @Component({
   selector: 'app-not-found-page',
@@ -17,6 +18,11 @@ import { RouterLink } from '@angular/router';
 })
 export default class NotFoundPage {
   constructor() {
-    inject(Meta).updateTag({ name: 'robots', content: 'noindex' });
+    inject(PageMetaService).set({
+      title: 'Página no encontrada | Fanzuki Store',
+      description: 'Esta página no existe en Fanzuki.',
+      path: '/',
+      robots: 'noindex',
+    });
   }
 }

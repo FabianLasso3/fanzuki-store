@@ -1,7 +1,7 @@
 import { DEFAULT_CATEGORY_ID } from '../config/categories';
 import { Category, Product, ProductTag } from '../models/catalog.models';
 import { parseCsv } from '../utils/csv';
-import { normalizeText, toInteger } from '../utils/text';
+import { normalizeText, slugify, toInteger } from '../utils/text';
 import { inferSeries } from './series';
 
 export const PRODUCT_IMAGES_PATH = '/assets/productos/';
@@ -57,6 +57,14 @@ export function resolveImage(value: string): string {
   return image.includes('/') ? `/${image}` : PRODUCT_IMAGES_PATH + image;
 }
 
+/** Slug para la URL del producto; si dos productos se llaman igual, al segundo se le agrega su id. */
+function uniqueSlug(name: string, id: number, used: Set<string>): string {
+  const base = slugify(name) || `producto-${id}`;
+  const slug = used.has(base) ? `${base}-${id}` : base;
+  used.add(slug);
+  return slug;
+}
+
 function resolveCategory(value: string, categories: readonly Category[]): string {
   const key = normalizeText(value);
   const match = categories.find((c) => c.id === key || normalizeText(c.name) === key);
@@ -78,6 +86,7 @@ export function parseCatalog(csv: string, categories: readonly Category[]): Prod
   if (index.name < 0 || index.price < 0) return [];
 
   const products: Product[] = [];
+  const usedSlugs = new Set<string>();
   rows.slice(1).forEach((row, position) => {
     const cell = (key: ColumnKey): string =>
       index[key] >= 0 ? (row[index[key]] ?? '').trim() : '';
@@ -87,8 +96,10 @@ export function parseCatalog(csv: string, categories: readonly Category[]): Prod
 
     const discount = toInteger(cell('discount'));
     const stock = cell('stock');
+    const id = toInteger(cell('id')) || 1000 + position;
     products.push({
-      id: toInteger(cell('id')) || 1000 + position,
+      id,
+      slug: uniqueSlug(name, id, usedSlugs),
       name,
       category: resolveCategory(cell('category'), categories),
       ...applyDiscount(toInteger(cell('price')), discount),

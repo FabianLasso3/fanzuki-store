@@ -16,6 +16,8 @@ export interface Category {
 
 export interface Product {
   readonly id: number;
+  /** Identificador para la URL de su página: /producto/<slug>. */
+  readonly slug: string;
   readonly name: string;
   readonly category: string;
   /** Precio final en COP, con el descuento ya aplicado. */

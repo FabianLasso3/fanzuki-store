@@ -38,11 +38,14 @@ jobs:
       - name: Sincronizar catálogo desde Google Sheets
         run: npm run sync:catalog
 
-      - name: Build (con prerender de la portada)
+      - name: Build (prerender de la portada y de cada producto)
         run: npm run build
 
       - name: Página 404 para rutas que no existen
         run: cp dist/fanzuki-store/browser/index.csr.html dist/fanzuki-store/browser/404.html
+
+      - name: Generar sitemap con las páginas de producto
+        run: node scripts/generate-sitemap.mjs
 
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request'

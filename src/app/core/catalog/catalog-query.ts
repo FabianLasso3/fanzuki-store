@@ -78,6 +78,23 @@ export function selectFeatured(products: readonly Product[], limit: number): Pro
   return [...ranked, ...fill].slice(0, limit);
 }
 
+/**
+ * Productos disponibles parecidos a uno dado: primero los de la misma serie,
+ * luego los de la misma categoría. Nunca incluye el producto ni agotados.
+ */
+export function selectRelated(
+  products: readonly Product[],
+  product: Product,
+  limit: number,
+): Product[] {
+  const candidates = products.filter((p) => p.id !== product.id && isInStock(p));
+  const sameSeries = candidates.filter((p) => p.series === product.series);
+  const sameCategory = candidates.filter(
+    (p) => p.series !== product.series && p.category === product.category,
+  );
+  return [...sameSeries, ...sameCategory].slice(0, limit);
+}
+
 /** Texto que acompaña al título del catálogo: "Figuras · Naruto · 5 productos". */
 export function describeResults(
   criteria: CatalogCriteria,

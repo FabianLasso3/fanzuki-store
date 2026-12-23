@@ -7,13 +7,14 @@ import { CATEGORIES } from '../config/categories';
 import { STORE_CONFIG } from '../config/store-config';
 import { Category, Product } from '../models/catalog.models';
 import { parseCatalog } from './catalog-parser';
-import { selectFeatured } from './catalog-query';
+import { selectFeatured, selectRelated } from './catalog-query';
 import { CATALOG_SNAPSHOT_CSV } from './catalog-snapshot';
 
 /** De dónde salen los productos que se están mostrando. */
 export type CatalogSource = 'snapshot' | 'live' | 'offline';
 
 const FEATURED_LIMIT = 5;
+const RELATED_LIMIT = 4;
 const REQUEST_TIMEOUT_MS = 8000;
 
 /**
@@ -46,6 +47,15 @@ export class CatalogService {
 
   findById(id: number): Product | undefined {
     return this.productsState().find((p) => p.id === id);
+  }
+
+  findBySlug(slug: string): Product | undefined {
+    return this.productsState().find((p) => p.slug === slug);
+  }
+
+  /** Productos para "También te puede gustar": misma serie primero, luego misma categoría. */
+  related(product: Product, limit = RELATED_LIMIT): Product[] {
+    return selectRelated(this.productsState(), product, limit);
   }
 
   categoryById(id: string): Category | undefined {

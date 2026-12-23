@@ -8,21 +8,20 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
-import { AnalyticsService } from '../../../core/analytics/analytics.service';
 import { CartActionsService } from '../../../core/cart/cart-actions.service';
 import { categoryName } from '../../../core/config/categories';
 import { Product } from '../../../core/models/catalog.models';
-import { UiStateService } from '../../../core/ui/ui-state.service';
-import { slugify } from '../../../core/utils/text';
 import { IconComponent, categoryIcon } from '../icon/icon.component';
 import { PriceComponent } from '../price/price.component';
 
 const ADDED_FEEDBACK_MS = 1200;
 
+/** Tarjeta de producto del catálogo; la foto y el nombre llevan a la página del producto. */
 @Component({
   selector: 'app-product-card',
-  imports: [NgOptimizedImage, IconComponent, PriceComponent],
+  imports: [NgOptimizedImage, RouterLink, IconComponent, PriceComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'pcard', role: 'article', '[attr.aria-label]': 'product().name' },
   templateUrl: './product-card.component.html',
@@ -33,8 +32,6 @@ export class ProductCardComponent {
   readonly rank = input<number>();
 
   private readonly cartActions = inject(CartActionsService);
-  private readonly ui = inject(UiStateService);
-  private readonly analytics = inject(AnalyticsService);
 
   protected readonly justAdded = signal(false);
   protected readonly soldOut = computed(() => this.product().stock <= 0);
@@ -52,11 +49,5 @@ export class ProductCardComponent {
     this.justAdded.set(true);
     clearTimeout(this.feedbackTimer);
     this.feedbackTimer = setTimeout(() => this.justAdded.set(false), ADDED_FEEDBACK_MS);
-  }
-
-  protected zoom(event: MouseEvent): void {
-    const product = this.product();
-    this.ui.openLightbox(product.id, event.currentTarget as HTMLElement);
-    this.analytics.track(`ver-foto/${slugify(product.name)}`, `Vio la foto: ${product.name}`);
   }
 }

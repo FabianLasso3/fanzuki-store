@@ -4,6 +4,7 @@ import { RouterOutlet } from '@angular/router';
 
 import { CartService } from './core/cart/cart.service';
 import { CatalogService } from './core/catalog/catalog.service';
+import { SeasonService } from './core/season/season.service';
 import { StructuredDataService } from './core/seo/structured-data.service';
 import { UiStateService } from './core/ui/ui-state.service';
 import { CartDrawerComponent } from './layout/cart-drawer/cart-drawer.component';
@@ -27,6 +28,7 @@ import { WhatsappFloatComponent } from './layout/whatsapp-float/whatsapp-float.c
     ToastComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.is-xmas]': 'isChristmas' },
   template: `
     <app-notice-bar />
     <app-header />
@@ -42,6 +44,8 @@ export class App {
   private readonly document = inject(DOCUMENT);
   private readonly catalog = inject(CatalogService);
   private readonly ui = inject(UiStateService);
+  /** Activa la decoración de Navidad (diciembre hasta el 6 de enero). */
+  protected readonly isChristmas = inject(SeasonService).isChristmas;
 
   constructor() {
     const cart = inject(CartService);

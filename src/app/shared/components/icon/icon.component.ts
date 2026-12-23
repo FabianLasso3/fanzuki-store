@@ -19,7 +19,9 @@ export type IconName =
   | 'truck'
   | 'card'
   | 'clock'
-  | 'star';
+  | 'star'
+  | 'share'
+  | 'gift';
 
 const CATEGORY_ICONS = new Set<string>([
   'figuras',
@@ -119,6 +121,17 @@ export const categoryIcon = (categoryId: string): IconName =>
         @case ('clock') {
           <circle cx="12" cy="12" r="9" />
           <path d="M12 7v5l3 2" />
+        }
+        @case ('share') {
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
+        }
+        @case ('gift') {
+          <rect x="3" y="8" width="18" height="4" rx="1" />
+          <path d="M12 8v13M5 12v9h14v-9" />
+          <path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8c3 0 6-1 6-1.5S14 4 12 8z" />
         }
         @case ('star') {
           <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" />

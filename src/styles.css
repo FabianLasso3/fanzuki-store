@@ -391,3 +391,57 @@ app-footer,app-whatsapp-float,app-cart-drawer,app-checkout-form,app-product-ligh
 .not-found h1{font-family:var(--display);font-weight:400;font-size:clamp(24px,5vw,34px);color:var(--ink);margin:12px 0 8px}
 .not-found p{color:var(--muted)}
 .nf-btn{display:inline-flex;width:auto;padding:14px 28px;text-decoration:none;margin-top:12px}
+
+/* ===== Página de producto ===== */
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-bottom:18px}
+.breadcrumb a{color:var(--muted);text-decoration:none;cursor:pointer}
+.breadcrumb a:hover{color:var(--red)}
+.breadcrumb [aria-current]{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60vw}
+.pd{display:grid;gap:24px}
+.pd-media{position:relative;aspect-ratio:1/1;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.pd-media img{object-fit:cover}
+.pd-media>svg{width:40%;height:40%;color:#B5B5B5}
+.pd-zoom{all:unset;position:absolute;inset:0;cursor:zoom-in}
+.pd-zoom:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.pd-info{display:flex;flex-direction:column;gap:10px}
+.pd-info .p-tags{position:static}
+.pd-meta{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pd-name{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(22px,4.5vw,32px);line-height:1.25;color:var(--ink)}
+.pd-price{margin:0;font-size:26px;font-weight:900;color:var(--red)}
+.pd-price .p-old{font-size:15px}
+.pd-info .p-stock{margin:0}
+.pd-desc{margin:4px 0 6px;font-size:15px;line-height:1.65;color:var(--text)}
+.pd-actions{display:grid;gap:10px}
+.pd-add{min-height:50px;font-size:15px;background:var(--ink);color:#fff}
+.pd-add:hover{background:#000}
+.pd-wa,.pd-share{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:6px;font-family:var(--body);font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}
+.pd-wa{background:#1FAF5A;color:#fff;border:0}
+.pd-wa:hover{background:#178C48}
+.pd-share{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.pd-share:hover{border-color:var(--ink)}
+.pd-wa svg,.pd-share svg{width:18px;height:18px}
+.pd-perks{list-style:none;margin:8px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:13px;color:var(--muted)}
+.pd-perks li{display:flex;align-items:center;gap:8px}
+.pd-perks svg{width:18px;height:18px;color:var(--red);flex-shrink:0}
+.product-page .section{padding-bottom:0}
+.p-name a{color:inherit;text-decoration:none}
+.p-name a:hover{color:var(--red)}
+a.p-media{text-decoration:none}
+@media (min-width:860px){
+  .pd{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px;align-items:start}
+  .pd-media{position:sticky;top:150px}
+  .pd-actions{grid-template-columns:1fr 1fr}
+  .pd-add{grid-column:1 / -1}
+}
+
+/* ===== Temporada de Navidad (diciembre al 6 de enero) ===== */
+.is-xmas .notice{background:linear-gradient(90deg,#0F5132,#146C43 50%,#0F5132)}
+.is-xmas .banner-main{background:linear-gradient(135deg,#C8001C 0%,#9E0016 100%)}
+.bm-snow{display:none}
+.is-xmas .bm-snow{display:block;position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(circle at 20% 30%,#fff 0 2px,transparent 2.5px),radial-gradient(circle at 70% 60%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 45% 80%,#fff 0 2.5px,transparent 3px);
+  background-size:90px 90px,60px 60px,130px 130px;animation:fz-snow 14s linear infinite}
+.is-xmas .bm-circle{border-color:rgba(255,255,255,.35);border-style:dashed}
+.is-xmas .seal{box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3.5px #fff,0 0 0 3px #146C43}
+@keyframes fz-snow{from{background-position:0 0,0 0,0 0}to{background-position:0 90px,0 120px,0 260px}}
+@media (prefers-reduced-motion:reduce){.is-xmas .bm-snow{animation:none}}

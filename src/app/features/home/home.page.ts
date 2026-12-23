@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+
+import { PageMetaService } from '../../core/seo/page-meta.service';
 
 import { AboutFaqComponent } from './sections/about-faq.component';
 import { BuyGuideComponent } from './sections/buy-guide.component';
@@ -35,4 +37,8 @@ import { ReviewsComponent } from './sections/reviews.component';
     </main>
   `,
 })
-export default class HomePage {}
+export default class HomePage {
+  constructor() {
+    inject(PageMetaService).setHome();
+  }
+}

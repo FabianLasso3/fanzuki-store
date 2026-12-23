@@ -11,6 +11,7 @@ import {
 
 const gohan: Product = {
   id: 2,
+  slug: 'producto-2',
   name: 'Figura Gohan',
   category: 'figuras',
   price: 64000,
