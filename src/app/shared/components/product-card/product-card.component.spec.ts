@@ -62,11 +62,13 @@ describe('ProductCardComponent', () => {
     expect(card.querySelector('.p-off')?.textContent).toBe('-15%');
   });
 
-  it('deshabilita el botón cuando está agotado', async () => {
+  it('cuando está agotado ofrece "Avísame cuando llegue" por WhatsApp en vez de agregar', async () => {
     const card = await render(product({ stock: 0 }));
-    const button = card.querySelector<HTMLButtonElement>('.add-btn');
-    expect(button?.disabled).toBe(true);
-    expect(button?.textContent).toContain('Agotado');
+    const link = card.querySelector<HTMLAnchorElement>('a.notify-btn');
+    expect(card.querySelector('button.add-btn')).toBeNull();
+    expect(link?.textContent).toContain('Avísame cuando llegue');
+    expect(link?.href).toContain('https://wa.me/573154589693');
+    expect(decodeURIComponent(link?.href ?? '')).toContain('avísame cuando vuelva a llegar');
   });
 
   it('agrega al carrito y confirma con "Agregado"', async () => {

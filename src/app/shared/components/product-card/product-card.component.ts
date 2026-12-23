@@ -12,6 +12,7 @@ import { RouterLink } from '@angular/router';
 
 import { CartActionsService } from '../../../core/cart/cart-actions.service';
 import { categoryName } from '../../../core/config/categories';
+import { ContactService } from '../../../core/order/contact.service';
 import { Product } from '../../../core/models/catalog.models';
 import { IconComponent, categoryIcon } from '../icon/icon.component';
 import { PriceComponent } from '../price/price.component';
@@ -32,6 +33,7 @@ export class ProductCardComponent {
   readonly rank = input<number>();
 
   private readonly cartActions = inject(CartActionsService);
+  protected readonly contact = inject(ContactService);
 
   protected readonly justAdded = signal(false);
   protected readonly soldOut = computed(() => this.product().stock <= 0);

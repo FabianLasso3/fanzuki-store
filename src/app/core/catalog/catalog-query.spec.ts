@@ -129,7 +129,7 @@ describe('describeResults', () => {
 });
 
 describe('selectRelated', () => {
-  it('prioriza la misma serie, luego la misma categoría, y omite agotados', () => {
+  it('prioriza la misma serie, luego la categoría, rellena con el resto y omite agotados', () => {
     const base = product({ id: 10, series: 'Naruto', category: 'figuras' });
     const list = [
       base,
@@ -137,7 +137,9 @@ describe('selectRelated', () => {
       product({ id: 12, series: 'One Piece', category: 'figuras' }),
       product({ id: 13, series: 'Naruto', category: 'figuras', stock: 0 }),
       product({ id: 14, series: 'One Piece', category: 'peluches' }),
+      product({ id: 15, series: 'Bleach', category: 'peluches', tag: 'hot' }),
     ];
-    expect(selectRelated(list, base, 4).map((p) => p.id)).toEqual([11, 12]);
+    expect(selectRelated(list, base, 6).map((p) => p.id)).toEqual([11, 12, 15, 14]);
+    expect(selectRelated(list, base, 2).map((p) => p.id)).toEqual([11, 12]);
   });
 });

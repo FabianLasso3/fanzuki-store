@@ -21,7 +21,8 @@ export type IconName =
   | 'clock'
   | 'star'
   | 'share'
-  | 'gift';
+  | 'gift'
+  | 'bell';
 
 const CATEGORY_ICONS = new Set<string>([
   'figuras',
@@ -132,6 +133,10 @@ export const categoryIcon = (categoryId: string): IconName =>
           <rect x="3" y="8" width="18" height="4" rx="1" />
           <path d="M12 8v13M5 12v9h14v-9" />
           <path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8c3 0 6-1 6-1.5S14 4 12 8z" />
+        }
+        @case ('bell') {
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
         }
         @case ('star') {
           <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" />

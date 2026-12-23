@@ -445,3 +445,72 @@ a.p-media{text-decoration:none}
 .is-xmas .seal{box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3.5px #fff,0 0 0 3px #146C43}
 @keyframes fz-snow{from{background-position:0 0,0 0,0 0}to{background-position:0 90px,0 120px,0 260px}}
 @media (prefers-reduced-motion:reduce){.is-xmas .bm-snow{animation:none}}
+
+/* ===== Carrusel de productos ===== */
+.slider{position:relative;display:block}
+.slider-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 12px) / 2.15);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 12px;scrollbar-width:none}
+.slider-track::-webkit-scrollbar{display:none}
+.slider-track .pcard{scroll-snap-align:start}
+.slider-arrow{display:none}
+@media (min-width:640px){
+  .slider-track{grid-auto-columns:calc((100% - 3 * 16px) / 4);gap:16px}
+}
+@media (min-width:1100px){
+  .slider-track{grid-auto-columns:calc((100% - 5 * 16px) / 6)}
+}
+@media (min-width:640px){
+  .slider-arrow{display:grid;place-items:center;position:absolute;top:38%;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:opacity .15s,background .15s}
+  .slider-arrow:hover:not(:disabled){background:var(--ink);color:#fff}
+  .slider-arrow:disabled{opacity:0;pointer-events:none}
+  .slider-arrow svg{width:18px;height:18px}
+  .slider-arrow.prev{left:-14px}
+  .slider-arrow.prev svg{transform:rotate(180deg)}
+  .slider-arrow.next{right:-14px}
+}
+
+/* ===== Zoom tipo lupa en la foto del producto (solo con mouse) ===== */
+.pd-zoom img{transition:transform .2s ease-out;transform-origin:var(--zoom-origin,50% 50%)}
+@media (hover:hover) and (pointer:fine){
+  .pd-zoom.is-zooming{cursor:crosshair}
+  .pd-zoom.is-zooming img{transform:scale(2.2);transition:transform .12s ease-out}
+}
+
+/* ===== WhatsApp con dos contactos ===== */
+.pd-ask{position:relative;display:flex;flex-direction:column;gap:8px}
+.pd-wa{width:100%}
+.pd-ask-options{display:grid;gap:8px}
+.pd-ask-options a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:6px;border:1px solid #1FAF5A;color:#178C48;background:#fff;font-weight:700;font-size:14px;text-decoration:none}
+.pd-ask-options a:hover{background:#EAF8F0}
+.pd-ask-options svg{width:18px;height:18px}
+app-whatsapp-float{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+app-whatsapp-float .wa-float{position:static;border:0;cursor:pointer}
+.wa-float.is-open{background:var(--ink)}
+.wa-float.is-open svg{width:22px;height:22px}
+.wa-menu{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:10px;display:grid;gap:6px;min-width:220px;animation:fz-pop .15s ease-out}
+.wa-menu-title{margin:2px 6px 4px;font-size:12px;font-weight:700;color:var(--muted)}
+.wa-menu-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
+.wa-menu-item:hover{background:#EAF8F0}
+.wa-menu-icon{width:34px;height:34px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;flex-shrink:0}
+.wa-menu-icon svg{width:18px;height:18px}
+@keyframes fz-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pd-actions{align-items:start}
+
+/* ===== Avísame cuando llegue ===== */
+a.add-btn{text-decoration:none}
+.notify-btn{border-color:var(--red);color:var(--red);background:#fff}
+.notify-btn:hover{background:var(--red);color:#fff}
+.pd-add.notify-btn{background:#fff;color:var(--red)}
+.pd-add.notify-btn:hover{background:var(--red);color:#fff}
+
+/* ===== Caja "Pídelo" ===== */
+.request-box{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:16px;align-items:flex-start;background:var(--ink);color:#fff;border-radius:12px;padding:28px 22px;margin-top:8px;margin-bottom:40px}
+.rq-jp{position:absolute;right:-6px;bottom:-18px;font-family:var(--display);font-size:clamp(54px,10vw,96px);line-height:1;color:rgba(255,255,255,.07);white-space:nowrap;pointer-events:none}
+.rq-text{position:relative}
+.request-box h2{margin:0 0 8px;font-family:var(--display);font-weight:400;font-size:clamp(20px,4vw,28px);line-height:1.25}
+.request-box p{margin:0;max-width:560px;font-size:14px;line-height:1.6;color:#D6D6D6}
+.rq-btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:6px;background:#25D366;color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.rq-btn:hover{background:#1FAF5A}
+.rq-btn svg{width:18px;height:18px}
+@media (min-width:860px){
+  .request-box{flex-direction:row;align-items:center;justify-content:space-between;padding:34px 40px}
+}

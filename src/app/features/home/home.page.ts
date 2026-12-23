@@ -9,6 +9,7 @@ import { CategoryGridComponent } from './sections/category-grid.component';
 import { FeaturedComponent } from './sections/featured.component';
 import { HeroComponent } from './sections/hero.component';
 import { PerksComponent } from './sections/perks.component';
+import { RequestBoxComponent } from './sections/request-box.component';
 import { ReviewsComponent } from './sections/reviews.component';
 
 @Component({
@@ -18,6 +19,7 @@ import { ReviewsComponent } from './sections/reviews.component';
     PerksComponent,
     FeaturedComponent,
     CatalogComponent,
+    RequestBoxComponent,
     CategoryGridComponent,
     BuyGuideComponent,
     ReviewsComponent,
@@ -30,6 +32,7 @@ import { ReviewsComponent } from './sections/reviews.component';
       <app-perks />
       <app-featured />
       <app-catalog />
+      <app-request-box />
       <app-category-grid />
       <app-buy-guide />
       <app-reviews />

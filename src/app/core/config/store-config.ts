@@ -1,10 +1,18 @@
 import { InjectionToken } from '@angular/core';
 
+export interface WhatsappContact {
+  readonly name: string;
+  /** Número con indicativo, sin "+" ni espacios. */
+  readonly whatsapp: string;
+}
+
 export interface StoreConfig {
   readonly name: string;
   readonly siteUrl: string;
   /** Número de WhatsApp con indicativo, sin "+" ni espacios. */
   readonly whatsapp: string;
+  /** Personas a las que el cliente puede escribir desde el botón flotante y la página de producto. */
+  readonly contacts: readonly WhatsappContact[];
   readonly instagram: string;
   readonly tiktok: string;
   readonly facebook: string;
@@ -19,6 +27,10 @@ export const DEFAULT_STORE_CONFIG: StoreConfig = {
   name: 'Fanzuki Store',
   siteUrl: 'https://fanzuki.store',
   whatsapp: '573154589693',
+  contacts: [
+    { name: 'Fabián', whatsapp: '573154589693' },
+    { name: 'Natalia', whatsapp: '573154544738' },
+  ],
   instagram: 'https://www.instagram.com/fanzuki.store/',
   tiktok: 'https://www.tiktok.com/@fanzuki_store',
   facebook: 'https://www.facebook.com/profile.php?id=61596839307871',

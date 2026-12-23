@@ -14,7 +14,11 @@
           <button
             type="button"
             class="pd-zoom"
+            [class.is-zooming]="zoomOrigin()"
+            [style.--zoom-origin]="zoomOrigin()"
             (click)="zoom($event, p)"
+            (mousemove)="moveZoom($event)"
+            (mouseleave)="zoomOrigin.set(null)"
             aria-label="Ver imagen en grande"
           >
             <img
@@ -62,22 +66,50 @@
         <p class="pd-desc">{{ description() }}</p>
 
         <div class="pd-actions">
-          <button
-            type="button"
-            class="add-btn pd-add"
-            [class.added]="justAdded()"
-            [disabled]="p.stock <= 0"
-            (click)="add(p)"
-          >
-            @if (justAdded()) {
-              <app-icon name="check" />Agregado
-            } @else {
-              <app-icon name="cart" />{{ p.stock <= 0 ? 'Agotado' : 'Agregar al carrito' }}
+          @if (p.stock <= 0) {
+            <a
+              class="add-btn pd-add notify-btn"
+              [href]="contact.notifyUrl(p)"
+              target="_blank"
+              rel="noopener"
+              (click)="contact.trackInterest(p)"
+            >
+              <app-icon name="bell" />Avísame cuando llegue
+            </a>
+          } @else {
+            <button
+              type="button"
+              class="add-btn pd-add"
+              [class.added]="justAdded()"
+              (click)="add(p)"
+            >
+              @if (justAdded()) {
+                <app-icon name="check" />Agregado
+              } @else {
+                <app-icon name="cart" />Agregar al carrito
+              }
+            </button>
+          }
+          <div class="pd-ask">
+            <button
+              type="button"
+              class="pd-wa"
+              [attr.aria-expanded]="askOpen()"
+              aria-controls="askOptions"
+              (click)="askOpen.set(!askOpen())"
+            >
+              <app-icon name="whatsapp" />Preguntar por WhatsApp
+            </button>
+            @if (askOpen()) {
+              <div class="pd-ask-options" id="askOptions">
+                @for (person of askLinks(); track person.name) {
+                  <a [href]="person.url" target="_blank" rel="noopener" (click)="trackAsk(p)">
+                    <app-icon name="whatsapp-solid" />Escribirle a {{ person.name }}
+                  </a>
+                }
+              </div>
             }
-          </button>
-          <a class="pd-wa" [href]="askUrl()" target="_blank" rel="noopener" (click)="trackAsk(p)">
-            <app-icon name="whatsapp" />Preguntar por WhatsApp
-          </a>
+          </div>
           <button type="button" class="pd-share" (click)="share(p)">
             <app-icon name="share" />Compartir
           </button>
@@ -98,11 +130,7 @@
             <span class="jp">おすすめ</span><span class="en">TAMBIÉN TE PUEDE GUSTAR</span>
           </h2>
         </div>
-        <div class="grid">
-          @for (item of related(); track item.id) {
-            <app-product-card [product]="item" />
-          }
-        </div>
+        <app-product-slider [products]="related()" />
       </section>
     }
   </main>

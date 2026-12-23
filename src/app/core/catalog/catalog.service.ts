@@ -14,7 +14,7 @@ import { CATALOG_SNAPSHOT_CSV } from './catalog-snapshot';
 export type CatalogSource = 'snapshot' | 'live' | 'offline';
 
 const FEATURED_LIMIT = 5;
-const RELATED_LIMIT = 4;
+const RELATED_LIMIT = 12;
 const REQUEST_TIMEOUT_MS = 8000;
 
 /**

@@ -26,7 +26,7 @@ import { UiStateService } from '../../core/ui/ui-state.service';
 import { formatCop } from '../../core/utils/text';
 import { IconComponent, categoryIcon } from '../../shared/components/icon/icon.component';
 import { PriceComponent } from '../../shared/components/price/price.component';
-import { ProductCardComponent } from '../../shared/components/product-card/product-card.component';
+import { ProductSliderComponent } from '../../shared/components/product-slider/product-slider.component';
 import { SectionLinkDirective } from '../../shared/directives/section-link.directive';
 
 const ADDED_FEEDBACK_MS = 1200;
@@ -40,7 +40,7 @@ const META_DESCRIPTION_MAX = 160;
     RouterLink,
     IconComponent,
     PriceComponent,
-    ProductCardComponent,
+    ProductSliderComponent,
     SectionLinkDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,7 +53,7 @@ export default class ProductPage {
   private readonly catalog = inject(CatalogService);
   private readonly cartActions = inject(CartActionsService);
   private readonly ui = inject(UiStateService);
-  private readonly contact = inject(ContactService);
+  protected readonly contact = inject(ContactService);
   private readonly analytics = inject(AnalyticsService);
   private readonly toast = inject(ToastService);
   private readonly structuredData = inject(StructuredDataService);
@@ -75,13 +75,22 @@ export default class ProductPage {
     const product = this.product();
     return product ? this.structuredData.productUrl(product) : '';
   });
-  protected readonly askUrl = computed(() => {
+  /** Un enlace por persona del equipo, con el producto ya escrito en el mensaje. */
+  protected readonly askLinks = computed(() => {
     const product = this.product();
-    if (!product) return '';
-    return this.contact.orderUrl(
-      `Hola Fanzuki, me interesa: ${product.name} (${formatCop(product.price)}). ${this.productUrl()}`,
-    );
+    if (!product) return [];
+    return this.contact.contacts.map((person) => ({
+      name: person.name,
+      url: this.contact.orderUrl(
+        `Hola ${person.name}, me interesa: ${product.name} (${formatCop(product.price)}). ${this.productUrl()}`,
+        person.whatsapp,
+      ),
+    }));
   });
+  protected readonly askOpen = signal(false);
+
+  /** Punto de la foto bajo el cursor ("40% 60%"); null cuando no hay zoom. */
+  protected readonly zoomOrigin = signal<string | null>(null);
 
   protected readonly justAdded = signal(false);
   private feedbackTimer: ReturnType<typeof setTimeout> | undefined;
@@ -91,6 +100,10 @@ export default class ProductPage {
 
     effect(() => {
       const product = this.product();
+      untracked(() => {
+        this.askOpen.set(false);
+        this.zoomOrigin.set(null);
+      });
       if (product) {
         pageMeta.set({
           title: `${product.name} | Fanzuki`,
@@ -139,6 +152,14 @@ export default class ProductPage {
 
   protected zoom(event: MouseEvent, product: Product): void {
     this.ui.openLightbox(product.id, event.currentTarget as HTMLElement);
+  }
+
+  /** Zoom tipo lupa en computador: la foto se amplía donde está el cursor. */
+  protected moveZoom(event: MouseEvent): void {
+    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    this.zoomOrigin.set(`${x.toFixed(1)}% ${y.toFixed(1)}%`);
   }
 
   protected trackAsk(product: Product): void {

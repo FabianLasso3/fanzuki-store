@@ -49,17 +49,29 @@
   <p class="p-stock">Quedan {{ item.stock }} unidades</p>
 }
 
-<button
-  type="button"
-  class="add-btn"
-  [class.added]="justAdded()"
-  [disabled]="soldOut()"
-  [attr.aria-label]="'Agregar ' + item.name + ' al carrito'"
-  (click)="add()"
->
-  @if (justAdded()) {
-    <app-icon name="check" />Agregado
-  } @else {
-    <app-icon name="cart" />{{ soldOut() ? 'Agotado' : 'Agregar al carrito' }}
-  }
-</button>
+@if (soldOut()) {
+  <a
+    class="add-btn notify-btn"
+    [href]="contact.notifyUrl(item)"
+    target="_blank"
+    rel="noopener"
+    [attr.aria-label]="'Avísame cuando llegue ' + item.name"
+    (click)="contact.trackInterest(item)"
+  >
+    <app-icon name="bell" />Avísame cuando llegue
+  </a>
+} @else {
+  <button
+    type="button"
+    class="add-btn"
+    [class.added]="justAdded()"
+    [attr.aria-label]="'Agregar ' + item.name + ' al carrito'"
+    (click)="add()"
+  >
+    @if (justAdded()) {
+      <app-icon name="check" />Agregado
+    } @else {
+      <app-icon name="cart" />Agregar al carrito
+    }
+  </button>
+}

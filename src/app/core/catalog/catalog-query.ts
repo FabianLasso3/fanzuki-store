@@ -82,6 +82,10 @@ export function selectFeatured(products: readonly Product[], limit: number): Pro
  * Productos disponibles parecidos a uno dado: primero los de la misma serie,
  * luego los de la misma categoría. Nunca incluye el producto ni agotados.
  */
+/**
+ * Recomendados de un producto: primero la misma serie, luego la misma categoría y al final
+ * el resto del catálogo (populares y nuevos primero) para que el carrusel siempre se llene.
+ */
 export function selectRelated(
   products: readonly Product[],
   product: Product,
@@ -92,7 +96,11 @@ export function selectRelated(
   const sameCategory = candidates.filter(
     (p) => p.series !== product.series && p.category === product.category,
   );
-  return [...sameSeries, ...sameCategory].slice(0, limit);
+  const tagOrder = (p: Product) => (p.tag === 'hot' ? 0 : p.tag === 'new' ? 1 : 2);
+  const others = candidates
+    .filter((p) => p.series !== product.series && p.category !== product.category)
+    .sort((a, b) => tagOrder(a) - tagOrder(b));
+  return [...sameSeries, ...sameCategory, ...others].slice(0, limit);
 }
 
 /** Texto que acompaña al título del catálogo: "Figuras · Naruto · 5 productos". */
