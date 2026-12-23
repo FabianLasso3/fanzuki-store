@@ -1,0 +1,119 @@
+@if (product(); as p) {
+  <main class="container section product-page">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a routerLink="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a appSectionLink="productos" (click)="filters.setCategory(p.category)">{{ category() }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ p.name }}</span>
+    </nav>
+
+    <div class="pd">
+      <div class="pd-media">
+        @if (p.image) {
+          <button
+            type="button"
+            class="pd-zoom"
+            (click)="zoom($event, p)"
+            aria-label="Ver imagen en grande"
+          >
+            <img
+              [ngSrc]="p.image"
+              [alt]="p.name"
+              fill
+              priority
+              sizes="(min-width: 900px) 45vw, 100vw"
+            />
+          </button>
+        } @else {
+          <app-icon [name]="icon()" />
+        }
+      </div>
+
+      <div class="pd-info">
+        <div class="p-tags">
+          @switch (p.tag) {
+            @case ('new') {
+              <span class="tag tag-new">NUEVO</span>
+            }
+            @case ('hot') {
+              <span class="tag tag-hot">POPULAR</span>
+            }
+            @case ('combo') {
+              <span class="tag tag-combo">COMBO</span>
+            }
+            @case ('soon') {
+              <span class="tag tag-soon">LLEGA PRONTO</span>
+            }
+          }
+        </div>
+        <p class="pd-meta">{{ category() }} · {{ p.series }}</p>
+        <h1 class="pd-name">{{ p.name }}</h1>
+        <p class="pd-price"><app-price [product]="p" /></p>
+
+        @if (p.stock <= 0) {
+          <p class="p-stock">Agotado</p>
+        } @else if (p.stock === 1) {
+          <p class="p-stock last">Última unidad</p>
+        } @else {
+          <p class="p-stock">Quedan {{ p.stock }} unidades</p>
+        }
+
+        <p class="pd-desc">{{ description() }}</p>
+
+        <div class="pd-actions">
+          <button
+            type="button"
+            class="add-btn pd-add"
+            [class.added]="justAdded()"
+            [disabled]="p.stock <= 0"
+            (click)="add(p)"
+          >
+            @if (justAdded()) {
+              <app-icon name="check" />Agregado
+            } @else {
+              <app-icon name="cart" />{{ p.stock <= 0 ? 'Agotado' : 'Agregar al carrito' }}
+            }
+          </button>
+          <a class="pd-wa" [href]="askUrl()" target="_blank" rel="noopener" (click)="trackAsk(p)">
+            <app-icon name="whatsapp" />Preguntar por WhatsApp
+          </a>
+          <button type="button" class="pd-share" (click)="share(p)">
+            <app-icon name="share" />Compartir
+          </button>
+        </div>
+
+        <ul class="pd-perks">
+          <li><app-icon name="truck" />Envío gratis desde $150.000</li>
+          <li><app-icon name="card" />Contraentrega o transferencia</li>
+          <li><app-icon name="clock" />Envíos a toda Colombia con guía</li>
+        </ul>
+      </div>
+    </div>
+
+    @if (related().length > 0) {
+      <section class="section" aria-labelledby="relatedTitle">
+        <div class="sec-head">
+          <h2 id="relatedTitle">
+            <span class="jp">おすすめ</span><span class="en">TAMBIÉN TE PUEDE GUSTAR</span>
+          </h2>
+        </div>
+        <div class="grid">
+          @for (item of related(); track item.id) {
+            <app-product-card [product]="item" />
+          }
+        </div>
+      </section>
+    }
+  </main>
+} @else {
+  <main class="section container narrow not-found">
+    <p class="nf-code" aria-hidden="true">404</p>
+    <h1>Este producto ya no está disponible</h1>
+    <p>
+      Puede que se haya vendido o que el enlace esté mal escrito. Mira lo que tenemos ahora en la
+      tienda.
+    </p>
+    <a appSectionLink="productos" class="btn-red nf-btn">Ver productos</a>
+  </main>
+}

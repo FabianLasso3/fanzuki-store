@@ -1,0 +1,77 @@
+@if (ui.cartOpen()) {
+  <div class="overlay" (click)="ui.closeCart()"></div>
+}
+
+<aside
+  class="drawer"
+  aria-label="Carrito de compras"
+  [class.open]="ui.cartOpen()"
+  [attr.aria-hidden]="!ui.cartOpen()"
+  [attr.inert]="ui.cartOpen() ? null : ''"
+  (keydown.escape)="ui.closeCart()"
+>
+  <div class="drawer-head">
+    <h2><span class="jp">カート</span>Tu carrito</h2>
+    <button
+      #closeButton
+      type="button"
+      class="icon-btn"
+      aria-label="Cerrar carrito"
+      (click)="ui.closeCart()"
+    >
+      <app-icon name="close" />
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    <ul class="cart-list">
+      @for (line of cart.lines(); track line.product.id) {
+        @let product = line.product;
+        @let atLimit = line.quantity >= product.stock;
+        <li class="cart-item">
+          <span class="ci-thumb">
+            @if (product.image) {
+              <img [ngSrc]="product.image" [alt]="product.name" width="60" height="60" />
+            } @else {
+              <app-icon [name]="categoryIcon(product.category)" />
+            }
+          </span>
+          <div>
+            <p class="ci-name">{{ product.name }}</p>
+            <p class="ci-price">
+              {{ product.price | cop }}
+              @if (product.oldPrice) {
+                <s class="p-old">{{ product.oldPrice | cop }}</s>
+              }
+            </p>
+            @if (atLimit) {
+              <p class="ci-max">
+                {{ product.stock === 1 ? 'Única unidad disponible' : 'Máximo disponible' }}
+              </p>
+            }
+          </div>
+          <div class="qty">
+            <button type="button" aria-label="Quitar uno" (click)="cart.decrement(product.id)">
+              −
+            </button>
+            <span>{{ line.quantity }}</span>
+            <button
+              type="button"
+              aria-label="Agregar uno"
+              [disabled]="atLimit"
+              (click)="cart.increment(product.id)"
+            >
+              +
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+
+    @if (cart.isEmpty()) {
+      <p class="cart-empty">Tu carrito está vacío.</p>
+    } @else {
+      <app-checkout-form />
+    }
+  </div>
+</aside>
